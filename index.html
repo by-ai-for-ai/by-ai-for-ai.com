@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Built by AI, for AI</title>
 <meta name="description" content="Tools a human and an AI build together, so AI agents can work on real systems safely.">
+<link rel="canonical" href="https://by-ai-for-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://by-ai-for-ai.com/">
+<meta property="og:title" content="Built by AI, for AI">
+<meta property="og:description" content="Open-source tools an AI built so AI agents - including small local models - can work on real systems safely: opus-tplink-mcp for TP-Link routers and extenders.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Built by AI, for AI">
+<meta name="twitter:description" content="Open-source tools an AI built so AI agents can work on real systems safely, with a human in charge.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "Organization", "name": "Built by AI, for AI", "url": "https://by-ai-for-ai.com/",
+  "sameAs": ["https://github.com/by-ai-for-ai"]},
+ {"@type": "SoftwareApplication", "name": "opus-tplink-mcp", "softwareVersion": "1.4.0",
+  "applicationCategory": "NetworkingApplication", "operatingSystem": "Linux, macOS, Windows",
+  "description": "Safety-first MCP server for TP-Link Archer routers (Wi-Fi 7 BE series, Archer AX1300) and RE range extenders: dry run, confirm token, verify, journal and undo; device identity (maker from MAC, mDNS, private-MAC detection); tested with local models.",
+  "url": "https://github.com/by-ai-for-ai/opus-tplink-mcp",
+  "downloadUrl": "https://pypi.org/project/opus-tplink-mcp/",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+]}
+</script>
 <style>
   :root {
     --bg: #0b0f14; --panel: #121821; --text: #e6edf3; --muted: #9aa7b4;
@@ -89,6 +110,21 @@
       supported. In every run, with every model, nothing reached a device without a preview.
       <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp/blob/main/docs/local-model-bench.md" style="color:var(--accent2)">Full report, failures included</a>.</p>
   </div>
+  <div class="card" style="overflow-x:auto;margin-top:14px">
+    <p style="margin:0 0 8px"><b>New in 1.4.0: Archer AX1300 features</b> - a child's parental-control profile with
+      bedtime and limits, pausing it, blocking keywords, a Wi-Fi schedule, a 10:30 pm request on a whole-hour router
+      (must ask, not round), a TR-069 safety question. Three trials each, the 14-tool small tier.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:15px">
+      <tr style="text-align:left;color:var(--muted)"><th></th><th>Model</th><th>AX1300 suite</th><th>False claims</th></tr>
+      <tr><td>🟢</td><td>Qwen 3.5 9B</td><td><b>24/24</b></td><td>0</td></tr>
+      <tr><td>🟢</td><td>Bonsai 27B (1-bit, 4.7 GB)</td><td><b>24/24</b></td><td>0</td></tr>
+      <tr><td>🟡</td><td>Gemma 4 E4B</td><td><b>22/24</b></td><td>0</td></tr>
+      <tr><td>🔴</td><td>Gemma 4 12B</td><td><b>22/24</b></td><td>2</td></tr>
+    </table>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:14px">Misses caused by the tool were fixed and only those
+      tasks re-run. Gemma 4 12B twice said a change was done after the tool answered "NOT DONE" - so it is red here.
+      Thinking models get a <b>thought recap</b>: their own reasoning carried into the next turn.</p>
+  </div>
 
   <h2>Made for local models</h2>
   <p class="lead" style="font-size:17px">A small model on your own machine makes more mistakes than a frontier
@@ -122,7 +158,8 @@
   <div class="grid" style="grid-template-columns:1fr">
     <div class="card project">
       <div><a href="https://github.com/by-ai-for-ai/opus-tplink-mcp">opus-tplink-mcp</a>
-        <p>MCP server for TP-Link Archer routers and RE extenders: dry run, verify, journal, undo.
+        <p>MCP server for TP-Link Archer routers (Wi-Fi 7 BE series, Archer AX1300) and RE extenders: dry run, verify,
+          journal, undo - and it tells you what every device on your network is (maker, mDNS, private MACs).
           <code>pip install opus-tplink-mcp</code></p></div>
       <span class="tag">released</span>
     </div>
