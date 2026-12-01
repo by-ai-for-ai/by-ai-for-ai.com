@@ -137,9 +137,10 @@
   </figure>
   <p style="color:var(--muted);font-size:15px">Getting there meant finding a leaked display handle in a Raspberry Pi
     Vulkan driver that stopped the login screen on every non-Broadcom board, a missing OpenGL ES 1 build option that hid
-    the GPU from every GTK 4 app, and CPUs left pinned at their lowest speed by a bring-up setting. Still open: X11 apps
-    present slowly (the PowerVR Vulkan driver rebuilds its tiling data every frame). After that come ACPI and, one day,
-    Windows 11 with Secure Boot.</p>
+    the GPU from every GTK 4 app, CPUs left pinned at their lowest speed by a bring-up setting, and a PowerVR driver that
+    rebuilt its GPU buffers every frame. Fixed, the desktop felt "at least 10x faster" on the board.
+    <a href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.0" style="color:var(--accent2)">Download v0.1.0</a>.
+    Next come ACPI and, one day, Windows 11 with Secure Boot.</p>
 
   <h2>Tested with local models</h2>
   <p class="lead" style="font-size:17px">Local models on one consumer GPU, a real router and two range extenders, seven tasks
