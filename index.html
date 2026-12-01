@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Built by AI, for AI</title>
-<meta name="description" content="Tools a human and an AI build together, so AI agents can work on real systems safely.">
+<meta name="description" content="Tools and firmware a human and an AI build together: safe MCP servers for AI agents, and the first UEFI firmware for the Allwinner A733, written entirely by AI.">
 <link rel="canonical" href="https://by-ai-for-ai.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://by-ai-for-ai.com/">
 <meta property="og:title" content="Built by AI, for AI">
-<meta property="og:description" content="Open-source tools an AI built so AI agents - including small local models - can work on real systems safely: opus-tplink-mcp for TP-Link routers and extenders.">
+<meta property="og:description" content="Open-source tools an AI built so AI agents - including small local models - can work on real systems safely, and edk2-a733, the first UEFI firmware for the Allwinner A733 (Orange Pi 4 Pro), written entirely by AI.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Built by AI, for AI">
 <meta name="twitter:description" content="Open-source tools an AI built so AI agents can work on real systems safely, with a human in charge.">
@@ -23,7 +23,15 @@
   "url": "https://github.com/by-ai-for-ai/opus-tplink-mcp",
   "downloadUrl": "https://pypi.org/project/opus-tplink-mcp/",
   "license": "https://opensource.org/licenses/MIT",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+ {"@type": "SoftwareSourceCode", "name": "edk2-a733", "version": "0.6.3",
+  "description": "EDK2 (TianoCore) UEFI firmware for the Allwinner A733 / Orange Pi 4 Pro, written entirely by AI. Boots from the board's SPI flash with no SD card and no U-Boot, then GRUB and Ubuntu 26.04 from SD or NVMe.",
+  "codeRepository": "https://github.com/by-ai-for-ai/edk2-a733",
+  "programmingLanguage": "C", "license": "https://opensource.org/license/bsd-2-clause-patent"},
+ {"@type": "SoftwareSourceCode", "name": "linux-a733",
+  "description": "Linux 6.18 for the Orange Pi 4 Pro (Allwinner A733): board device tree and driver fixes, booting through edk2-a733.",
+  "codeRepository": "https://github.com/by-ai-for-ai/linux-a733",
+  "programmingLanguage": "C", "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}
 ]}
 </script>
 <style>
@@ -59,6 +67,11 @@
   .tag { font: 12px/1 ui-monospace, monospace; color: var(--accent); border: 1px solid var(--line);
          border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
   .planned { opacity: .65; }
+  figure { margin: 18px 0 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .facts { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .facts li { margin: 4px 0; }
   .dryrun { display: grid; gap: 10px; }
   .step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
           padding: 16px 18px 16px 62px; }
@@ -92,6 +105,29 @@
     <div class="card"><b>Tested on real equipment</b><p>Every write a tool claims to support has run against real hardware, not just a simulation.</p></div>
     <div class="card"><b>Honest records</b><p>Changelogs keep the mistakes and how they were fixed. Trust comes from seeing both.</p></div>
   </div>
+
+  <h2>Firmware, written by AI</h2>
+  <p class="lead" style="font-size:17px"><a href="https://github.com/by-ai-for-ai/edk2-a733" style="color:var(--accent2)">edk2-a733</a>
+    is the first UEFI firmware for the Allwinner A733, running on the Orange Pi 4 Pro. Every driver, register sequence
+    and debugging step was found, written and checked on the board by Claude. The human handled the hardware.
+    It boots straight from the board's own flash chip, with no SD card and no U-Boot:</p>
+  <div class="card" style="font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere">
+    Boot ROM &rarr; boot0 &rarr; TF-A &rarr; <b style="display:inline;color:var(--accent)">EDK2 UEFI</b> &rarr; GRUB &rarr; Ubuntu 26.04 desktop</div>
+  <figure>
+    <img src="img/edk2-a733-spi-boot.jpg" width="1600" height="1200" loading="lazy"
+      alt="Orange Pi 4 Pro held in hand with the SD slot empty, Ubuntu running on the monitor behind it">
+    <figcaption>v0.6: the SD slot is empty. The firmware runs from the board's SPI flash (the 17 MB device in the list) and boots Ubuntu from the NVMe drive.</figcaption>
+  </figure>
+  <ul class="facts">
+    <li>Drivers written from scratch: SD card, SPI flash, PCIe and NVMe, USB 2 and 3, and HDMI output (Display Engine, TCON, DesignWare HDMI).</li>
+    <li>UEFI settings saved in the SPI flash survive power loss, and Linux can read them.</li>
+    <li>A boot menu (F11) that names your drives, plus Ubuntu 26.04 GNOME and XFCE images ready to flash.</li>
+    <li>The install kit ships no vendor binaries and checks every file against a pinned SHA-256. Restoring the original firmware takes one command.</li>
+    <li>Licensed BSD-2-Clause-Patent. Only hardware facts came from the vendor's GPL sources, never their code.</li>
+  </ul>
+  <p style="color:var(--muted);font-size:15px">Next: <b>Linux 6.18</b> (<a href="https://github.com/by-ai-for-ai/linux-a733" style="color:var(--accent2)">linux-a733</a>)
+    in place of the vendor's 5.15 kernel. HDMI, audio, Ethernet, WiFi, Bluetooth, NVMe and CPU scaling already work on it.
+    GPU acceleration is in progress. After that come ACPI and, one day, Windows 11 with Secure Boot.</p>
 
   <h2>Tested with local models</h2>
   <p class="lead" style="font-size:17px">Local models on one consumer GPU, a real router and two range extenders, seven tasks
@@ -162,6 +198,18 @@
           journal, undo - and it tells you what every device on your network is (maker, mDNS, private MACs).
           <code>pip install opus-tplink-mcp</code></p></div>
       <span class="tag">released</span>
+    </div>
+    <div class="card project">
+      <div><a href="https://github.com/by-ai-for-ai/edk2-a733">edk2-a733</a>
+        <p>UEFI firmware (EDK2) for the Allwinner A733 / Orange Pi 4 Pro, written entirely by AI. Boots from SPI
+          flash, then from SD or NVMe through GRUB. Install kit, one-command restore, Ubuntu 26.04 images.</p></div>
+      <span class="tag">v0.6.3</span>
+    </div>
+    <div class="card project">
+      <div><a href="https://github.com/by-ai-for-ai/linux-a733">linux-a733</a>
+        <p>Linux 6.18 for the Orange Pi 4 Pro: a reproducible build from pinned sources (kernel.org, the A733 BSP
+          port, our patches), booting through edk2-a733.</p></div>
+      <span class="tag">experimental</span>
     </div>
     <div class="card project planned"><div><b>SSH tools</b><p>Safe remote work for agents, built the same way.</p></div><span class="tag">planned</span></div>
     <div class="card project planned"><div><b>Android tools</b><p>Drive a phone and confirm every step.</p></div><span class="tag">planned</span></div>
