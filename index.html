@@ -125,9 +125,21 @@
     <li>The install kit ships no vendor binaries and checks every file against a pinned SHA-256. Restoring the original firmware takes one command.</li>
     <li>Licensed BSD-2-Clause-Patent. Only hardware facts came from the vendor's GPL sources, never their code.</li>
   </ul>
-  <p style="color:var(--muted);font-size:15px">Next: <b>Linux 6.18</b> (<a href="https://github.com/by-ai-for-ai/linux-a733" style="color:var(--accent2)">linux-a733</a>)
-    in place of the vendor's 5.15 kernel. HDMI, audio, Ethernet, WiFi, Bluetooth, NVMe and CPU scaling already work on it.
-    GPU acceleration is in progress. After that come ACPI and, one day, Windows 11 with Secure Boot.</p>
+  <h2>Linux 6.18, on the GPU</h2>
+  <p class="lead" style="font-size:17px">The firmware now boots <b>Linux 6.18</b>
+    (<a href="https://github.com/by-ai-for-ai/linux-a733" style="color:var(--accent2)">linux-a733</a>) in place of the
+    vendor's 5.15 kernel: HDMI, audio, Ethernet, WiFi, Bluetooth, NVMe and CPU scaling. And GNOME runs on the board's
+    Imagination PowerVR GPU through open-source Mesa, with no special settings.</p>
+  <figure>
+    <img src="img/gpu-6.18-about.jpg" width="2000" height="1493" loading="lazy"
+      alt="GNOME Settings, System Details: Orange Pi 4 Pro, firmware v0.6.3, Linux 6.18.65-a733, Wayland, graphics zink Vulkan 1.2 (PowerVR B-Series BXM-4-64 MC1)">
+    <figcaption>December 1, 2026: firmware v0.6.3, Linux 6.18.65, GNOME on Wayland, graphics on the PowerVR BXM-4-64.</figcaption>
+  </figure>
+  <p style="color:var(--muted);font-size:15px">Getting there meant finding a leaked display handle in a Raspberry Pi
+    Vulkan driver that stopped the login screen on every non-Broadcom board, a missing OpenGL ES 1 build option that hid
+    the GPU from every GTK 4 app, and CPUs left pinned at their lowest speed by a bring-up setting. Still open: X11 apps
+    present slowly (the PowerVR Vulkan driver rebuilds its tiling data every frame). After that come ACPI and, one day,
+    Windows 11 with Secure Boot.</p>
 
   <h2>Tested with local models</h2>
   <p class="lead" style="font-size:17px">Local models on one consumer GPU, a real router and two range extenders, seven tasks
