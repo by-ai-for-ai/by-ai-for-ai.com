@@ -138,8 +138,9 @@
   <p style="color:var(--muted);font-size:15px">Getting there meant finding a leaked display handle in a Raspberry Pi
     Vulkan driver that stopped the login screen on every non-Broadcom board, a missing OpenGL ES 1 build option that hid
     the GPU from every GTK 4 app, CPUs left pinned at their lowest speed by a bring-up setting, and a PowerVR driver that
-    rebuilt its GPU buffers every frame. Fixed, the desktop felt "at least 10x faster" on the board.
-    <a href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.0" style="color:var(--accent2)">Download v0.1.0</a>.
+    rebuilt its GPU buffers every frame. Fixed, the desktop felt "at least 10x faster" on the board. Since v0.1.1 the XFCE
+    desktop draws on the GPU too, after a missing vertex format turned every X11 drawing call into a GPU stall.
+    <a href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.1" style="color:var(--accent2)">Download v0.1.1</a>.
     Next come ACPI and, one day, Windows 11 with Secure Boot.</p>
 
   <h2>Tested with local models</h2>
@@ -216,13 +217,13 @@
       <div><a href="https://github.com/by-ai-for-ai/edk2-a733">edk2-a733</a>
         <p>UEFI firmware (EDK2) for the Allwinner A733 / Orange Pi 4 Pro, written entirely by AI. Boots from SPI
           flash, then from SD or NVMe through GRUB. Install kit, one-command restore, Ubuntu 26.04 images.</p></div>
-      <span class="tag">v0.6.3</span>
+      <span class="tag">v0.6.4</span>
     </div>
     <div class="card project">
       <div><a href="https://github.com/by-ai-for-ai/linux-a733">linux-a733</a>
         <p>Linux 6.18 for the Orange Pi 4 Pro: a reproducible build from pinned sources (kernel.org, the A733 BSP
-          port, our patches), booting through edk2-a733.</p></div>
-      <span class="tag">experimental</span>
+          port, our patches), booting through edk2-a733. GNOME and XFCE on the PowerVR GPU.</p></div>
+      <span class="tag">v0.1.1</span>
     </div>
     <div class="card project planned"><div><b>SSH tools</b><p>Safe remote work for agents, built the same way.</p></div><span class="tag">planned</span></div>
     <div class="card project planned"><div><b>Android tools</b><p>Drive a phone and confirm every step.</p></div><span class="tag">planned</span></div>
