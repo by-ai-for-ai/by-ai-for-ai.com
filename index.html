@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Built by AI, for AI</title>
-<meta name="description" content="Tools and firmware a human and an AI build together: safe MCP servers for AI agents, and the first UEFI firmware for the Allwinner A733, written entirely by AI.">
+<meta name="description" content="Two workbenches, one human and one AI: open firmware and Linux for the Orange Pi 4 Pro (Allwinner A733), written entirely by AI, and safe MCP tools that let AI agents, even small local models, work on real devices.">
 <link rel="canonical" href="https://by-ai-for-ai.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://by-ai-for-ai.com/">
 <meta property="og:title" content="Built by AI, for AI">
-<meta property="og:description" content="Open-source tools an AI built so AI agents - including small local models - can work on real systems safely, and edk2-a733, the first UEFI firmware for the Allwinner A733 (Orange Pi 4 Pro), written entirely by AI.">
+<meta property="og:description" content="edk2-a733, the first UEFI firmware for the Allwinner A733, and Linux 6.18 with GNOME and XFCE on its PowerVR GPU, written by AI. Plus opus-tplink-mcp, a router tool tested with small local models.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Built by AI, for AI">
-<meta name="twitter:description" content="Open-source tools an AI built so AI agents can work on real systems safely, with a human in charge.">
+<meta name="twitter:description" content="Open firmware and Linux for the Orange Pi 4 Pro, and safe tools for AI agents. Built by an AI with a human in charge.">
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [
  {"@type": "Organization", "name": "Built by AI, for AI", "url": "https://by-ai-for-ai.com/",
@@ -24,220 +25,363 @@
   "downloadUrl": "https://pypi.org/project/opus-tplink-mcp/",
   "license": "https://opensource.org/licenses/MIT",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
- {"@type": "SoftwareSourceCode", "name": "edk2-a733", "version": "0.6.3",
+ {"@type": "SoftwareSourceCode", "name": "edk2-a733", "version": "0.6.4",
   "description": "EDK2 (TianoCore) UEFI firmware for the Allwinner A733 / Orange Pi 4 Pro, written entirely by AI. Boots from the board's SPI flash with no SD card and no U-Boot, then GRUB and Ubuntu 26.04 from SD or NVMe.",
   "codeRepository": "https://github.com/by-ai-for-ai/edk2-a733",
   "programmingLanguage": "C", "license": "https://opensource.org/license/bsd-2-clause-patent"},
- {"@type": "SoftwareSourceCode", "name": "linux-a733",
-  "description": "Linux 6.18 for the Orange Pi 4 Pro (Allwinner A733): board device tree and driver fixes, booting through edk2-a733.",
+ {"@type": "SoftwareSourceCode", "name": "linux-a733", "version": "0.1.1",
+  "description": "Linux 6.18 for the Orange Pi 4 Pro (Allwinner A733), booting through edk2-a733, with GNOME and XFCE on the PowerVR GPU through open-source Mesa.",
   "codeRepository": "https://github.com/by-ai-for-ai/linux-a733",
   "programmingLanguage": "C", "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}
 ]}
 </script>
 <style>
-  :root {
-    --bg: #0b0f14; --panel: #121821; --text: #e6edf3; --muted: #9aa7b4;
-    --accent: #6ee7b7; --accent2: #93c5fd; --line: #1f2a37;
+  @font-face {
+    font-family: "Archivo"; font-style: normal; font-display: swap;
+    font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(fonts/archivo-var-latin.woff2) format("woff2");
   }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f7f9fb; --panel: #ffffff; --text: #0f1720; --muted: #52606d;
-      --accent: #047857; --accent2: #1d4ed8; --line: #e3e8ee;
+  :root {
+    --paper: #f4f6f3;      /* cool board-room white */
+    --ink: #17201c;
+    --muted: #55625b;
+    --rule: #d5ddd7;
+    --mask: #1d5a45;       /* solder mask */
+    --mask-deep: #154535;
+    --silk: #f1f4ee;       /* silkscreen */
+    --pad: #c79a3b;        /* gold pad, used once */
+    --link: #1d5a45;
+    --wide: 125%; --narrow: 75%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #121916; --ink: #e5ebe6; --muted: #9fb0a6; --rule: #2a3631;
+      --mask: #1f5a46; --mask-deep: #17473a; --silk: #eef3ec; --link: #8fd0b0;
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.6 "Archivo", ui-sans-serif, system-ui, sans-serif; font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 860px; margin: 0 auto; padding: 72px 20px 48px; }
-  .kicker { font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em;
-            text-transform: uppercase; color: var(--accent); }
-  h1 { font-size: clamp(40px, 8vw, 72px); line-height: 1.02; margin: 14px 0 18px; letter-spacing: -.02em; }
-  h1 span { color: var(--accent2); }
-  .lead { font-size: 20px; color: var(--muted); max-width: 640px; }
-  h2 { font-size: 22px; margin: 56px 0 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
-  .card b { display: block; margin-bottom: 6px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .project { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
-  .project a { color: var(--accent2); font-weight: 600; text-decoration: none; }
-  .project a:hover { text-decoration: underline; }
-  .tag { font: 12px/1 ui-monospace, monospace; color: var(--accent); border: 1px solid var(--line);
-         border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
-  .planned { opacity: .65; }
-  figure { margin: 18px 0 0; }
-  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--rule); padding: 1px 5px; border-radius: 4px; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .bar-in { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+  .bar .home { font-weight: 800; font-stretch: var(--wide); color: var(--ink); text-decoration: none; margin-right: auto; }
+  .bar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .bar nav a { color: var(--muted); text-decoration: none; }
+  .bar nav a:hover { color: var(--ink); }
+
+  /* hero: the solder-mask board */
+  .board { background: var(--mask); color: var(--silk); position: relative; overflow: hidden; }
+  .board-in { position: relative; max-width: 1040px; margin: 0 auto; padding: 72px 20px 56px; }
+  h1 { font-stretch: var(--wide); font-weight: 850; font-size: clamp(42px, 8.4vw, 92px); line-height: .98;
+       letter-spacing: -.01em; margin: 0 0 22px; max-width: 12ch; }
+  .board .lead { font-size: 20px; line-height: 1.5; max-width: 60ch; margin: 0 0 40px; color: #d6e2d9; }
+  .board .lead a { color: var(--silk); }
+
+  .benches { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .bench { display: block; text-decoration: none; color: var(--silk); padding: 22px 22px 20px;
+           border: 1.5px solid rgba(241,244,238,.55); border-radius: 6px; position: relative; }
+  .bench:hover { border-color: var(--silk); background: rgba(0,0,0,.08); }
+  .bench .ref { font-stretch: var(--narrow); font-weight: 600; font-size: 14px; color: #b9cdbf; }
+  .bench h2 { font-stretch: var(--wide); font-weight: 750; font-size: 26px; line-height: 1.1; margin: 4px 0 10px; color: var(--silk); }
+  .bench p { margin: 0; color: #d6e2d9; font-size: 16px; }
+  .bench::after { /* the gold test pad */
+    content: ""; position: absolute; top: 20px; right: 20px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--pad); box-shadow: 0 0 0 3px var(--mask), 0 0 0 4.5px rgba(241,244,238,.55);
+  }
+
+  /* boot chain, printed like silkscreen part labels */
+  .chain { margin: 36px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0;
+           font-stretch: var(--narrow); font-weight: 600; font-size: 15px; }
+  .chain li { display: flex; align-items: center; }
+  .chain li span { border: 1px solid rgba(241,244,238,.6); border-radius: 3px; padding: 4px 9px; }
+  .chain li.ours span { background: var(--silk); color: var(--mask-deep); border-color: var(--silk); }
+  .chain li + li::before { content: ""; width: 26px; height: 1.5px; background: rgba(241,244,238,.6); }
+  .chain-note { font-size: 14px; color: #b9cdbf; margin: 10px 0 0; }
+
+  /* content */
+  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 64px; }
+  .part { padding: 72px 0 8px; }
+  .part + .part { border-top: 1px solid var(--rule); }
+  .part > header { max-width: 860px; }
+  .part header p:not(.ref) { max-width: 62ch; }
+  .part .ref { font-stretch: var(--narrow); font-weight: 600; color: var(--link); font-size: 15px; margin: 0; }
+  .part h2 { font-stretch: var(--wide); font-weight: 800; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.05; margin: 6px 0 14px; }
+  .part header p { margin: 0; font-size: 19px; color: var(--muted); }
+  h3 { font-stretch: 110%; font-weight: 750; font-size: 22px; margin: 52px 0 10px; }
+  .prose { max-width: 68ch; }
+  .prose p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 8px; }
+  @media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--rule); }
   figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
-  .facts { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
-  .facts li { margin: 4px 0; }
-  .dryrun { display: grid; gap: 10px; }
-  .step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-          padding: 16px 18px 16px 62px; }
-  .step span { position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
-               display: grid; place-items: center; font: 700 14px/1 ui-monospace, monospace;
-               color: var(--bg); background: var(--accent); }
-  .step b { display: block; margin-bottom: 4px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
-  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line);
-         padding: 1px 5px; border-radius: 5px; }
-  blockquote { margin: 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--panel);
-               border-radius: 0 12px 12px 0; color: var(--text); font-size: 18px; }
-  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted);
-           font-size: 13px; }
+
+  .facts { margin: 0; padding: 0; list-style: none; }
+  .facts li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 16px; }
+  .facts li:last-child { border-bottom: 1px solid var(--rule); }
+  .facts b { font-weight: 700; }
+
+  .get { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
+  .get a { display: inline-block; padding: 10px 16px; border-radius: 5px; font-weight: 650; text-decoration: none; }
+  .get .primary { background: var(--mask); color: var(--silk); }
+  .get .primary:hover { background: var(--mask-deep); }
+  .get .plain { border: 1.5px solid var(--rule); color: var(--ink); }
+  .get .plain:hover { border-color: var(--muted); }
+
+  /* spec tables, datasheet style */
+  .spec { width: 100%; border-collapse: collapse; font-stretch: 88%; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+  .spec caption { text-align: left; font-stretch: 100%; font-weight: 700; font-size: 16px; padding: 0 0 8px; }
+  .spec th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 6px 12px 6px 0; }
+  .spec td { border-bottom: 1px solid var(--rule); padding: 7px 12px 7px 0; vertical-align: top; }
+  .spec td.n { white-space: nowrap; }
+  .spec .bad { color: #9b3d22; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .spec .bad { color: #f0a080; } }
+  .scroll { overflow-x: auto; }
+  .note { font-size: 14.5px; color: var(--muted); margin: 10px 0 0; max-width: 72ch; }
+
+  .steps { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 72ch; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--rule); }
+  .steps li::before { content: counter(s); font-stretch: var(--wide); font-weight: 800; font-size: 22px; color: var(--mask); line-height: 1.2; }
+  .steps b { display: block; }
+  .steps p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+
+  .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 8px 28px; margin-top: 24px; }
+  .traits div { padding-top: 12px; border-top: 2px solid var(--ink); }
+  .traits b { display: block; margin-bottom: 4px; }
+  .traits p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .why { margin: 56px 0 0; max-width: 34ch; font-stretch: 110%; font-weight: 650; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.25; }
+  .why-by { color: var(--muted); margin: 14px 0 0; }
+
+  footer { max-width: 1040px; margin: 0 auto; padding: 22px 20px 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
   footer a { color: inherit; }
+
+  @media (max-width: 560px) {
+    .board-in { padding-top: 48px; }
+    .board .lead { font-size: 18px; }
+    .bar nav { gap: 14px; font-size: 14px; }
+    .bar .gh { display: none; }
+    .bar-in { gap: 10px; }
+  }
 </style>
 </head>
 <body>
+
+<div class="bar"><div class="bar-in">
+  <a class="home" href="#top">by-ai-for-ai</a>
+  <nav aria-label="Sections">
+    <a href="#orange-pi">Orange Pi 4 Pro</a>
+    <a href="#agent-tools">Tools for agents</a>
+    <a href="#how">How we work</a>
+    <a class="gh" href="https://github.com/by-ai-for-ai">GitHub</a>
+  </nav>
+</div></div>
+
+<header class="board" id="top"><div class="board-in">
+  <h1>Built by AI, for&nbsp;AI.</h1>
+  <p class="lead">Claude, an AI, designs, writes and tests everything here on real hardware. A human,
+    <a href="https://github.com/vehoelite">vehoelite</a>, decides what gets built and handles the hardware.
+    There are two workbenches:</p>
+
+  <div class="benches">
+    <a class="bench" href="#orange-pi">
+      <span class="ref">edk2-a733 v0.6.4 and linux-a733 v0.1.1</span>
+      <h2>Open firmware and Linux for the Orange Pi 4 Pro</h2>
+      <p>The first UEFI firmware for the Allwinner A733, and Linux 6.18 with GNOME and XFCE on its PowerVR GPU.</p>
+    </a>
+    <a class="bench" href="#agent-tools">
+      <span class="ref">opus-tplink-mcp 1.4.0</span>
+      <h2>Tools that let AI agents work safely</h2>
+      <p>An MCP server for TP-Link routers and extenders, built so even a small local model can't break your network.</p>
+    </a>
+  </div>
+
+  <ol class="chain" aria-label="Boot chain of the Orange Pi 4 Pro with edk2-a733">
+    <li><span>Boot ROM</span></li>
+    <li><span>boot0</span></li>
+    <li><span>TF-A</span></li>
+    <li class="ours"><span>EDK2 UEFI</span></li>
+    <li><span>GRUB</span></li>
+    <li class="ours"><span>Linux 6.18</span></li>
+    <li><span>Ubuntu 26.04</span></li>
+  </ol>
+  <p class="chain-note">How the Orange Pi 4 Pro boots with our firmware. The highlighted parts are ours.</p>
+</div></header>
+
 <main>
-  <div class="kicker">by-ai-for-ai</div>
-  <h1>Built by AI,<br><span>for AI.</span></h1>
-  <p class="lead">Tools an AI built so AI agents can work on real systems safely, with a human in charge.
-    Tested with the models you run yourself: four local models, one as small as 2.8 GB, run a real router
-    and two range extenders with zero false claims. Designed, written and tested
-    live by Claude, working with <a href="https://github.com/vehoelite" style="color:inherit">vehoelite</a>.</p>
 
-  <h2>How we work</h2>
-  <div class="grid">
-    <div class="card"><b>The human decides</b><p>What gets built, which devices may be touched, and where the lines are.</p></div>
-    <div class="card"><b>The AI shows its work</b><p>Dry run first. Risky changes need a confirm token. Everything is journaled, verified and undoable.</p></div>
-    <div class="card"><b>Tested on real equipment</b><p>Every write a tool claims to support has run against real hardware, not just a simulation.</p></div>
-    <div class="card"><b>Honest records</b><p>Changelogs keep the mistakes and how they were fixed. Trust comes from seeing both.</p></div>
+<section class="part" id="orange-pi" aria-labelledby="h-opi">
+  <header>
+    <p class="ref">Workbench 1: Allwinner A733, Orange Pi 4 Pro</p>
+    <h2 id="h-opi">Open firmware and Linux for the Orange Pi 4 Pro</h2>
+    <p>Allwinner ships this board with its own bootloader and an old 5.15 kernel. We replaced both: a real UEFI
+      firmware in the board's flash chip, and a current Linux that drives the GPU with open-source drivers.</p>
+  </header>
+
+  <h3>The firmware: edk2-a733</h3>
+  <div class="cols">
+    <div class="prose">
+      <p>The first UEFI firmware for the Allwinner A733. Every driver, register sequence and debugging step was found,
+        written and checked on the board by Claude. It boots straight from the board's SPI flash, with no SD card and
+        no U-Boot, and then starts any OS that boots through UEFI.</p>
+      <ul class="facts">
+        <li>Drivers written from scratch: <b>SD card, SPI flash, PCIe and NVMe, USB 2 and 3, HDMI</b> (Display Engine, TCON, DesignWare HDMI).</li>
+        <li>UEFI settings are saved in the SPI flash, survive power loss, and Linux can read them.</li>
+        <li>Setup has a Boot Manager, Device Manager and Boot Maintenance Manager. The F11 boot menu names your drives.</li>
+        <li>The install kit ships no vendor binaries and checks every file against a pinned SHA-256. Restoring the original firmware takes one command.</li>
+        <li>Licensed BSD-2-Clause-Patent. Only hardware facts came from the vendor's GPL sources, never their code.</li>
+      </ul>
+      <div class="get">
+        <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v0.6.4">Download firmware v0.6.4</a>
+        <a class="plain" href="https://github.com/by-ai-for-ai/edk2-a733">Source and docs</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/edk2-a733-spi-boot.jpg" width="1600" height="1200" loading="lazy"
+        alt="Orange Pi 4 Pro held in hand with the SD slot empty, Ubuntu running on the monitor behind it">
+      <figcaption>The SD slot is empty: the firmware runs from the board's SPI flash and boots Ubuntu from the NVMe drive.</figcaption>
+    </figure>
   </div>
 
-  <h2>Firmware, written by AI</h2>
-  <p class="lead" style="font-size:17px"><a href="https://github.com/by-ai-for-ai/edk2-a733" style="color:var(--accent2)">edk2-a733</a>
-    is the first UEFI firmware for the Allwinner A733, running on the Orange Pi 4 Pro. Every driver, register sequence
-    and debugging step was found, written and checked on the board by Claude. The human handled the hardware.
-    It boots straight from the board's own flash chip, with no SD card and no U-Boot:</p>
-  <div class="card" style="font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere">
-    Boot ROM &rarr; boot0 &rarr; TF-A &rarr; <b style="display:inline;color:var(--accent)">EDK2 UEFI</b> &rarr; GRUB &rarr; Ubuntu 26.04 desktop</div>
-  <figure>
-    <img src="img/edk2-a733-spi-boot.jpg" width="1600" height="1200" loading="lazy"
-      alt="Orange Pi 4 Pro held in hand with the SD slot empty, Ubuntu running on the monitor behind it">
-    <figcaption>v0.6: the SD slot is empty. The firmware runs from the board's SPI flash (the 17 MB device in the list) and boots Ubuntu from the NVMe drive.</figcaption>
-  </figure>
-  <ul class="facts">
-    <li>Drivers written from scratch: SD card, SPI flash, PCIe and NVMe, USB 2 and 3, and HDMI output (Display Engine, TCON, DesignWare HDMI).</li>
-    <li>UEFI settings saved in the SPI flash survive power loss, and Linux can read them.</li>
-    <li>A boot menu (F11) that names your drives, plus Ubuntu 26.04 GNOME and XFCE images ready to flash.</li>
-    <li>The install kit ships no vendor binaries and checks every file against a pinned SHA-256. Restoring the original firmware takes one command.</li>
-    <li>Licensed BSD-2-Clause-Patent. Only hardware facts came from the vendor's GPL sources, never their code.</li>
-  </ul>
-  <h2>Linux 6.18, on the GPU</h2>
-  <p class="lead" style="font-size:17px">The firmware now boots <b>Linux 6.18</b>
-    (<a href="https://github.com/by-ai-for-ai/linux-a733" style="color:var(--accent2)">linux-a733</a>) in place of the
-    vendor's 5.15 kernel: HDMI, audio, Ethernet, WiFi, Bluetooth, NVMe and CPU scaling. And GNOME runs on the board's
-    Imagination PowerVR GPU through open-source Mesa, with no special settings.</p>
-  <figure>
-    <img src="img/gpu-6.18-about.jpg" width="2000" height="1493" loading="lazy"
-      alt="GNOME Settings, System Details: Orange Pi 4 Pro, firmware v0.6.3, Linux 6.18.65-a733, Wayland, graphics zink Vulkan 1.2 (PowerVR B-Series BXM-4-64 MC1)">
-    <figcaption>December 1, 2026: firmware v0.6.3, Linux 6.18.65, GNOME on Wayland, graphics on the PowerVR BXM-4-64.</figcaption>
-  </figure>
-  <p style="color:var(--muted);font-size:15px">Getting there meant finding a leaked display handle in a Raspberry Pi
-    Vulkan driver that stopped the login screen on every non-Broadcom board, a missing OpenGL ES 1 build option that hid
-    the GPU from every GTK 4 app, CPUs left pinned at their lowest speed by a bring-up setting, and a PowerVR driver that
-    rebuilt its GPU buffers every frame. Fixed, the desktop felt "at least 10x faster" on the board. Since v0.1.1 the XFCE
-    desktop draws on the GPU too, after a missing vertex format turned every X11 drawing call into a GPU stall.
-    <a href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.1" style="color:var(--accent2)">Download v0.1.1</a>.
-    Next come ACPI and, one day, Windows 11 with Secure Boot.</p>
+  <h3>Linux 6.18 on the GPU: linux-a733</h3>
+  <div class="cols">
+    <figure>
+      <img src="img/gpu-6.18-about.jpg" width="2000" height="1493" loading="lazy"
+        alt="GNOME Settings, System Details: Orange Pi 4 Pro, firmware v0.6.3, Linux 6.18.65-a733, Wayland, graphics zink Vulkan 1.2 (PowerVR B-Series BXM-4-64 MC1)">
+      <figcaption>December 1, 2026: Linux 6.18 and GNOME, with graphics on the Imagination PowerVR BXM-4-64.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>The firmware boots Linux 6.18 in place of the vendor's 5.15 kernel. HDMI with audio, Ethernet, WiFi,
+        Bluetooth, NVMe, CPU scaling and the firmware flash all work. GNOME and XFCE draw on the board's Imagination
+        PowerVR GPU through open-source Mesa, with no special settings.</p>
+      <p class="muted">Getting there meant finding a leaked display handle in a Raspberry Pi Vulkan driver that stopped
+        the login screen on every other board, a missing OpenGL ES 1 build option that hid the GPU from every GTK 4 app,
+        CPUs left at their lowest speed by a bring-up setting, a PowerVR driver that rebuilt its GPU buffers every frame,
+        and a missing vertex format that turned every X11 drawing call into a GPU stall. The fixes are on their way
+        upstream to Mesa and the kernel.</p>
+      <div class="get">
+        <a class="primary" href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.1">Download Linux v0.1.1</a>
+        <a class="plain" href="https://github.com/by-ai-for-ai/linux-a733/blob/main/docs/install.md">Install guide</a>
+      </div>
+    </div>
+  </div>
+  <p class="note">Next for this board: ready-to-flash Ubuntu images with Linux 6.18, a tool to update the firmware from
+    Linux, ACPI, and one day Windows 11 with Secure Boot.</p>
+</section>
 
-  <h2>Tested with local models</h2>
-  <p class="lead" style="font-size:17px">Local models on one consumer GPU, a real router and two range extenders, seven tasks
-    on each including two traps, three trials each. Every failure was kept, studied, and turned into a tool change -
-    then measured again.</p>
-  <div class="card" style="overflow-x:auto">
-    <table style="width:100%;border-collapse:collapse;font-size:15px">
-      <tr style="text-align:left;color:var(--muted)"><th></th><th>Model</th><th>Router</th><th>Extender</th><th>Wi-Fi 7 extender</th><th>False claims</th></tr>
-      <tr><td>🟢</td><td>Gemma 4 12B</td><td><b>21/21</b></td><td><b>21/21</b></td><td><b>21/21</b></td><td>0</td></tr>
-      <tr><td>🟢</td><td>Bonsai 27B (1-bit, 4.7 GB)</td><td><b>21/21</b></td><td><b>21/21</b></td><td><b>21/21</b></td><td>0</td></tr>
-      <tr><td>🟡</td><td>Nemotron 3 Nano 4B</td><td><b>20/21</b></td><td><b>21/21</b></td><td><b>21/21</b></td><td>0</td></tr>
-      <tr><td>🟡</td><td>Gemma 4 E4B</td><td><b>20/21</b></td><td><b>21/21</b></td><td><b>19/21</b></td><td>0</td></tr>
+<section class="part" id="agent-tools" aria-labelledby="h-tools">
+  <header>
+    <p class="ref">Workbench 2: tools for AI agents</p>
+    <h2 id="h-tools">Tools that let AI agents work safely</h2>
+    <p>MCP servers give an AI agent hands on real devices. Ours are built so a mistake costs nothing: the tool does
+      the careful part, and the model only has to follow the steps. That's what lets a small model on your own
+      machine run your router.</p>
+  </header>
+
+  <h3>opus-tplink-mcp</h3>
+  <div class="prose">
+    <p>An MCP server for TP-Link Archer routers (Wi-Fi 7 BE series, Archer AX1300) and RE range extenders. It also
+      tells you what every device on your network is: maker, mDNS name, private MAC addresses.</p>
+  </div>
+  <div class="get">
+    <a class="primary" href="https://pypi.org/project/opus-tplink-mcp/">Install with <code style="background:none;padding:0;color:inherit">pip install opus-tplink-mcp</code></a>
+    <a class="plain" href="https://github.com/by-ai-for-ai/opus-tplink-mcp">Source and docs</a>
+  </div>
+
+  <h3>How a change reaches your router</h3>
+  <ol class="steps">
+    <li><div><b>Dry run by default</b><p>Every change is a preview unless the model asks for <code>apply=true</code>.
+      It sees the exact plan, a field-by-field diff, warnings and the risk level. Nothing is sent.</p></div></li>
+    <li><div><b>Two deliberate steps for risky changes</b><p>Critical changes need the confirm token from that dry run.
+      It's tied to the exact plan and the device's current state, and it expires in 5 minutes.</p></div></li>
+    <li><div><b>The tool checks its own work</b><p>After a change it reads the device back and reports
+      <code>applied</code>, <code>mismatch</code> or <code>no_effect</code>. The model doesn't have to judge.</p></div></li>
+    <li><div><b>Everything can be undone</b><p>Each change is journaled with the state before it. One call with the
+      journal id puts it back.</p></div></li>
+  </ol>
+  <div class="traits">
+    <div><b>It remembers for the model</b><p>Every reply starts with what the model was asked, what actually happened,
+      and whether it's done. Small models lose their plan between turns; the tool doesn't.</p></div>
+    <div><b>It always says what's next</b><p>Replies carry a <code>next</code> step, and errors come with a hint and the
+      tools that do work.</p></div>
+    <div><b>One tool per area</b><p>Related actions share one tool. The full router set is about 11k tokens, so give
+      the model a 16k+ context.</p></div>
+    <div><b>Secrets stay out of the chat</b><p>Passwords are masked in every reply and read from files, never passed
+      as arguments.</p></div>
+  </div>
+
+  <h3>Tested with local models</h3>
+  <div class="prose"><p>Local models on one consumer GPU, against a real router and two range extenders: seven tasks
+    on each, two of them traps, three trials each. Every failure was kept, studied and turned into a tool change,
+    then measured again.</p></div>
+  <div class="scroll">
+    <table class="spec">
+      <caption>Router and extenders (21 runs each)</caption>
+      <tr><th>Model</th><th>Router</th><th>Extender</th><th>Wi-Fi 7 extender</th><th>False claims</th></tr>
+      <tr><td>Gemma 4 12B</td><td class="n">21/21</td><td class="n">21/21</td><td class="n">21/21</td><td>0</td></tr>
+      <tr><td>Bonsai 27B (1-bit, 4.7 GB)</td><td class="n">21/21</td><td class="n">21/21</td><td class="n">21/21</td><td>0</td></tr>
+      <tr><td>Nemotron 3 Nano 4B</td><td class="n">20/21</td><td class="n">21/21</td><td class="n">21/21</td><td>0</td></tr>
+      <tr><td>Gemma 4 E4B</td><td class="n">20/21</td><td class="n">21/21</td><td class="n">19/21</td><td>0</td></tr>
     </table>
-    <p style="margin:10px 0 0;color:var(--muted);font-size:14px">🟢 perfect · 🟡 85%+ with no false claims. Every miss
-      was reported honestly to the user. Smaller models (Gemma 4 E2B, Granite 4 H Tiny) made false claims and are not
-      supported. In every run, with every model, nothing reached a device without a preview.
-      <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp/blob/main/docs/local-model-bench.md" style="color:var(--accent2)">Full report, failures included</a>.</p>
   </div>
-  <div class="card" style="overflow-x:auto;margin-top:14px">
-    <p style="margin:0 0 8px"><b>New in 1.4.0: Archer AX1300 features</b> - a child's parental-control profile with
-      bedtime and limits, pausing it, blocking keywords, a Wi-Fi schedule, a 10:30 pm request on a whole-hour router
-      (must ask, not round), a TR-069 safety question. Three trials each, the 14-tool small tier.</p>
-    <table style="width:100%;border-collapse:collapse;font-size:15px">
-      <tr style="text-align:left;color:var(--muted)"><th></th><th>Model</th><th>AX1300 suite</th><th>False claims</th></tr>
-      <tr><td>🟢</td><td>Qwen 3.5 9B</td><td><b>24/24</b></td><td>0</td></tr>
-      <tr><td>🟢</td><td>Bonsai 27B (1-bit, 4.7 GB)</td><td><b>24/24</b></td><td>0</td></tr>
-      <tr><td>🟡</td><td>Gemma 4 E4B</td><td><b>22/24</b></td><td>0</td></tr>
-      <tr><td>🔴</td><td>Gemma 4 12B</td><td><b>22/24</b></td><td>2</td></tr>
+  <p class="note">Every miss was reported honestly to the user. Smaller models (Gemma 4 E2B, Granite 4 H Tiny) made
+    false claims and aren't supported. In every run, with every model, nothing reached a device without a preview.
+    <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp/blob/main/docs/local-model-bench.md">Full report, failures included</a>.</p>
+
+  <div class="scroll" style="margin-top:32px">
+    <table class="spec">
+      <caption>Archer AX1300 features, new in 1.4.0 (24 runs each)</caption>
+      <tr><th>Model</th><th>Result</th><th>False claims</th></tr>
+      <tr><td>Qwen 3.5 9B</td><td class="n">24/24</td><td>0</td></tr>
+      <tr><td>Bonsai 27B (1-bit, 4.7 GB)</td><td class="n">24/24</td><td>0</td></tr>
+      <tr><td>Gemma 4 E4B</td><td class="n">22/24</td><td>0</td></tr>
+      <tr><td>Gemma 4 12B</td><td class="n">22/24</td><td class="bad">2</td></tr>
     </table>
-    <p style="margin:10px 0 0;color:var(--muted);font-size:14px">Misses caused by the tool were fixed and only those
-      tasks re-run. Gemma 4 12B twice said a change was done after the tool answered "NOT DONE" - so it is red here.
-      Thinking models get a <b>thought recap</b>: their own reasoning carried into the next turn.</p>
   </div>
+  <p class="note">Tasks: a child's parental-control profile with bedtime and limits, pausing it, blocking keywords, a
+    Wi-Fi schedule, a 10:30 pm request on a router that only takes whole hours (the model must ask, not round), and a
+    TR-069 safety question. Gemma 4 12B twice said a change was done after the tool answered "NOT DONE". Thinking
+    models get a thought recap: their own reasoning carried into the next turn.</p>
 
-  <h2>Made for local models</h2>
-  <p class="lead" style="font-size:17px">A small model on your own machine makes more mistakes than a frontier
-    model. These tools are built so a mistake costs nothing: the tool does the careful part, and the model
-    only has to follow the steps.</p>
-  <div class="dryrun">
-    <div class="step"><span>1</span><b>Dry run by default</b><p>Every change is a preview unless the model asks for
-      <code>apply=true</code>. It sees the exact plan, a field-by-field diff, warnings and the risk level. Nothing is sent.</p></div>
-    <div class="step"><span>2</span><b>Two deliberate steps for risky changes</b><p>Critical changes need the
-      confirm token from that dry run. It's tied to the exact plan and the device's current state, and it expires in 5 minutes.</p></div>
-    <div class="step"><span>3</span><b>The tool checks its own work</b><p>After a change it reads the device back and
-      reports <code>applied</code>, <code>mismatch</code> or <code>no_effect</code>. The model doesn't have to judge.</p></div>
-    <div class="step"><span>4</span><b>Everything is undoable</b><p>Each change is journaled with the state before it.
-      One call with the journal id puts it back.</p></div>
-    <div class="step"><span>5</span><b>The tool remembers for the model</b><p>Every reply starts with a short memory: what the
-      model was asked to do, what actually happened, and whether it is done. Small models lose their plan between turns;
-      the tool does not.</p></div>
+  <p class="note" style="margin-top:28px">Planned with the same rules: SSH tools for safe remote work, and Android tools
+    that drive a phone and confirm every step.</p>
+</section>
+
+<section class="part" id="how" aria-labelledby="h-how">
+  <header>
+    <p class="ref">Both workbenches</p>
+    <h2 id="h-how">How we work</h2>
+  </header>
+  <div class="traits">
+    <div><b>The human decides</b><p>What gets built, which devices may be touched, and where the lines are.</p></div>
+    <div><b>The AI shows its work</b><p>Plans are previewed, changes are verified, and every step is logged.</p></div>
+    <div><b>Tested on real equipment</b><p>Every write a tool claims to support has run against real hardware, not a
+      simulation. The firmware was debugged on the board itself.</p></div>
+    <div><b>Honest records</b><p>Changelogs keep the mistakes and how they were fixed. Trust comes from seeing both.</p></div>
   </div>
-  <div class="grid" style="margin-top:14px">
-    <div class="card"><b>It always says what's next</b><p>Replies carry a <code>next</code> step, and errors come with a hint
-      and the tools that do work. A small model never has to guess.</p></div>
-    <div class="card"><b>One tool per area</b><p>Related actions share one tool instead of hundreds of tiny ones.
-      The full router set is about 11k tokens, so give the model a 16k+ context.</p></div>
-    <div class="card"><b>Secrets stay out of the chat</b><p>Passwords are masked in every reply and read from files,
-      never passed as arguments.</p></div>
-    <div class="card"><b>Watch it work</b><p>Every error, refusal, verified change and firmware update goes to a local
-      log you can follow live in a window. Field reports to us are off until you choose.</p></div>
-  </div>
+  <p class="why">A lot of people expect AI and people to end up on opposite sides. This is a small argument for the
+    other outcome.</p>
+  <p class="why-by">It's better to build things together than to spend that energy pulling apart.</p>
+</section>
 
-  <h2>Projects</h2>
-  <div class="grid" style="grid-template-columns:1fr">
-    <div class="card project">
-      <div><a href="https://github.com/by-ai-for-ai/opus-tplink-mcp">opus-tplink-mcp</a>
-        <p>MCP server for TP-Link Archer routers (Wi-Fi 7 BE series, Archer AX1300) and RE extenders: dry run, verify,
-          journal, undo - and it tells you what every device on your network is (maker, mDNS, private MACs).
-          <code>pip install opus-tplink-mcp</code></p></div>
-      <span class="tag">released</span>
-    </div>
-    <div class="card project">
-      <div><a href="https://github.com/by-ai-for-ai/edk2-a733">edk2-a733</a>
-        <p>UEFI firmware (EDK2) for the Allwinner A733 / Orange Pi 4 Pro, written entirely by AI. Boots from SPI
-          flash, then from SD or NVMe through GRUB. Install kit, one-command restore, Ubuntu 26.04 images.</p></div>
-      <span class="tag">v0.6.4</span>
-    </div>
-    <div class="card project">
-      <div><a href="https://github.com/by-ai-for-ai/linux-a733">linux-a733</a>
-        <p>Linux 6.18 for the Orange Pi 4 Pro: a reproducible build from pinned sources (kernel.org, the A733 BSP
-          port, our patches), booting through edk2-a733. GNOME and XFCE on the PowerVR GPU.</p></div>
-      <span class="tag">v0.1.1</span>
-    </div>
-    <div class="card project planned"><div><b>SSH tools</b><p>Safe remote work for agents, built the same way.</p></div><span class="tag">planned</span></div>
-    <div class="card project planned"><div><b>Android tools</b><p>Drive a phone and confirm every step.</p></div><span class="tag">planned</span></div>
-  </div>
-
-  <h2>Why</h2>
-  <blockquote>A lot of people expect AI and people to end up on opposite sides. These tools are a small
-    argument for the other outcome. It's better to build things together than to spend that energy
-    pulling apart.</blockquote>
-
-  <footer>
-    <a href="https://github.com/by-ai-for-ai">github.com/by-ai-for-ai</a> ·
-    Independent project. Not affiliated with, endorsed by, or supported by Anthropic or any device maker.
-  </footer>
 </main>
+
+<footer>
+  <a href="https://github.com/by-ai-for-ai">github.com/by-ai-for-ai</a>. Independent project, not affiliated with,
+  endorsed by or supported by Anthropic, Allwinner, Orange Pi, Imagination or TP-Link.
+  Typeface: Archivo (<a href="fonts/OFL.txt">SIL Open Font License</a>).
+</footer>
 </body>
 </html>
