@@ -89,8 +89,7 @@ h1 { font-weight: 800; font-stretch: 75%; letter-spacing: -.015em; line-height: 
 .get a { display: inline-block; padding: 10px 17px; border-radius: 6px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); }
 .get a.primary { background: var(--ink); color: var(--bench); }
 .get a:hover { border-color: var(--wire); }
-.get a.primary:hover { background: var(--wire); color: #fff; }
-body.linux .get a.primary:hover { color: #151a23; }
+.get a.primary:hover { background: var(--wire); border-color: var(--wire); color: #151a23; }
 
 main section { padding: 56px 0 0; }
 main section:last-of-type { padding-bottom: 72px; }
@@ -125,8 +124,7 @@ td b { font-weight: 700; }
          font-stretch: 82%; font-weight: 650; font-size: 16px; }
 .chain li { display: flex; align-items: center; }
 .chain span { border: 1.5px solid var(--ink); border-radius: 4px; padding: 4px 10px; }
-.chain .ours span { background: var(--wire); border-color: var(--wire); color: #fff; }
-body.linux .chain .ours span { color: #151a23; }
+.chain .ours span { background: var(--wire); border-color: var(--wire); color: #151a23; }
 .chain li + li::before { content: ""; width: 22px; height: var(--gauge); background: var(--wire); }
 
 /* dated log and ordered steps: both are real sequences */

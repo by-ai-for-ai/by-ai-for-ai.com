@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://by-ai-for-ai.com/a733/img/v0.7.1-splash.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=20261211">
 </head>
 <body class="fw">
 <div class="bar"><div class="wrap">
@@ -82,7 +82,7 @@
         <li>Every install gets its own disk and filesystem IDs, so two systems in one board never mix up their
           partitions.</li>
         <li>Setup has a Boot Manager, a Device Manager and a Boot Maintenance Manager, and the boot menu names your
-          drives. On the boards with SPI flash, settings are saved there and survive power loss.</li>
+          drives. On the Orange Pi 4 Pro, settings are saved in the SPI flash and survive power loss.</li>
         <li>BSD-2-Clause-Patent, like TianoCore. The vendor's GPL sources were used for hardware facts only, never
           their code, and no vendor binaries are shipped.</li>
       </ul>
@@ -160,8 +160,8 @@ taskset -c 6,7 qemu-system-aarch64 -M virt,gic-version=3 -cpu host -enable-kvm -
     <div class="prose">
       <p>On the Orange Pi 4 Pro and the Radxa Cubie A7A the firmware sits in the board's own SPI flash. A small
         loader in the vendor boot package copies it into place and starts the power-management co-processor, so
-        U-Boot is out of the chain for good. The install kit ships no vendor binaries, checks every file against a
-        pinned SHA-256, and restoring the original firmware takes one command.</p>
+        U-Boot is out of the chain for good. The Orange Pi 4 Pro's install kit ships no vendor binaries, checks every
+        file against a pinned SHA-256, and restores the original firmware with one command.</p>
     </div>
     <figure>
       <img src="/img/edk2-a733-spi-boot.jpg" width="1600" height="1200" loading="lazy"

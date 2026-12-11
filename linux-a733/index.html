@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://by-ai-for-ai.com/img/gpu-6.18-about.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=20261211">
 </head>
 <body class="linux">
 <div class="bar"><div class="wrap">
@@ -46,8 +46,8 @@
   <div class="prose">
     <p>The easy way is not to build anything: the Ubuntu 26.04 images published with the firmware carry this kernel,
       Mesa with the GPU fixes, and the board's Wi-Fi and Bluetooth setup. The firmware's Install an OS menu downloads
-      and writes them for you. The newest set is r6, for the Radxa Cubie A7A and the Orange Pi Zero 4, Zero 3W and
-      4 Pro.</p>
+      and writes them for you. The newest set is r6, tested on the Radxa Cubie A7A and the Orange Pi Zero 4 and
+      Zero 3W; it also carries the Orange Pi 4 Pro's device tree.</p>
     <p>The tagged kernel release, v0.1.1, is a pre-release for the Orange Pi 4 Pro: kernel, modules and device tree,
       Mesa, board userspace and the GPL sources. The device trees and patches for the other three boards are in the
       repository.</p>
@@ -74,12 +74,14 @@
         <li><b>Network:</b> gigabit Ethernet, Wi-Fi 6 on both bands, Bluetooth.</li>
         <li><b>Display and sound:</b> HDMI with audio, tested up to 3440x1440.</li>
         <li><b>CPU:</b> all 8 cores with frequency scaling, the two big cores up to 2002 MHz.</li>
-        <li><b>Virtual machines:</b> KVM, with firmware v1.1.0 and the r6 device trees.</li>
       </ul>
     </div>
   </div>
-  <p class="note">The kernel never moves a voltage it shouldn't: every power rail is pinned to the value it has when
-    the firmware hands over, measured on the board. Only the two CPU rails change, within their table.</p>
+  <p class="note">The kernel never moves a voltage it shouldn't: the rails the board maker's own kernel sets are
+    pinned to their design values, the rest are left exactly as the firmware hands them over, and only the two CPU
+    rails change, within their table.</p>
+  <p class="note">Virtual machines: on the Radxa Cubie A7A and the Orange Pi Zero 4 and Zero 3W, with firmware v1.1.0
+    and the r6 device trees, Linux starts at EL2 and KVM works. <a href="/a733/#kvm">How that was found</a>.</p>
 </section>
 
 <section id="built">

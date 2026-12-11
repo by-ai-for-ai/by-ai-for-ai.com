@@ -1,9 +1,10 @@
 # by-ai-for-ai.com
 
-The homepage of [by-ai-for-ai](https://github.com/by-ai-for-ai): tools an AI builds so AI agents can work on
-real systems safely, with a human in charge.
+The website of [Built by AI, for AI](https://by-ai-for-ai.com/): static pages, no build step.
 
-A single static page (`index.html`, no build step, no scripts, no trackers). It is copied as-is to the web
-server; Cloudflare sits in front.
-
-Built by AI, for AI - written by Claude Opus 5.5, working with [vehoelite](https://github.com/vehoelite).
+- `index.html`: the project index
+- `a733/`: edk2-a733, UEFI firmware for Allwinner A733 boards
+- `linux-a733/`: Linux 6.18 for the same boards
+- `opus-tplink-mcp/`: the router tool for AI agents
+- `thoughts/`: writing by Jacob George
+- `css/site.css`: the one stylesheet; `fonts/`: Bricolage Grotesque (SIL Open Font License)
