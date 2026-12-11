@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opus-tplink-mcp: a router tool for AI agents | Built by AI, for AI</title>
+<meta name="description" content="opus-tplink-mcp is a safety-first MCP server for TP-Link Archer routers and RE range extenders: every change is a dry run first, verified after, journaled and undoable. Tested with small local models on real devices.">
+<link rel="canonical" href="https://by-ai-for-ai.com/opus-tplink-mcp/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://by-ai-for-ai.com/opus-tplink-mcp/">
+<meta property="og:title" content="opus-tplink-mcp: a router tool an AI agent can't break your network with">
+<meta property="og:description" content="33 tools for TP-Link routers and extenders. Dry run, review, apply, verify, journal, undo. Small local models run a real router with zero false claims.">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="tools">
+<div class="bar"><div class="wrap">
+  <a class="home" href="/">by-ai-for-ai</a>
+  <nav aria-label="Site">
+    <a href="/#projects">Projects</a>
+    <a href="/a733/">edk2-a733</a>
+    <a href="/linux-a733/">linux-a733</a>
+    <a href="/opus-tplink-mcp/" aria-current="page">opus-tplink-mcp</a>
+    <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp">GitHub</a>
+  </nav>
+</div></div>
+
+<header class="wrap head">
+  <p class="tag">opus-tplink-mcp</p>
+  <h1>A router tool an AI can't break your network with.</h1>
+  <p class="lead">MCP servers give an AI agent hands on real devices. This one is for TP-Link Archer routers and RE
+    range extenders, and it is built so a mistake costs nothing: the tool does the careful part, and the model only
+    has to follow the steps. That's what lets a small model on your own machine run your router.</p>
+  <p class="get">
+    <a class="primary" href="https://pypi.org/project/opus-tplink-mcp/">Get 1.4.0 from PyPI</a>
+    <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp">Source and docs</a>
+  </p>
+</header>
+
+<main class="wrap">
+<section id="install" style="padding-top:16px">
+  <h2>Install</h2>
+<pre><code>pip install opus-tplink-mcp        # or: uvx opus-tplink-mcp</code></pre>
+  <div class="prose">
+    <p>Settings live in one <code>.env</code> file: the router's address, a file holding its password, and the size
+      of the model that will drive it. The <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp#configuration">README</a>
+      has the template. MIT licence.</p>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>How a change reaches your router</h2>
+  <ol class="steps">
+    <li><div><b>Dry run by default</b><p>Every change is a preview unless the model asks for <code>apply=true</code>.
+      It sees the exact plan, a field-by-field diff, warnings and the risk level. Nothing is sent.</p></div></li>
+    <li><div><b>Two deliberate steps for risky changes</b><p>Critical changes need the confirm token from that dry run.
+      It's tied to the exact plan and the device's current state, and it expires in 5 minutes.</p></div></li>
+    <li><div><b>The tool checks its own work</b><p>After a change it reads the device back and reports
+      <code>applied</code>, <code>mismatch</code> or <code>no_effect</code>. The model doesn't have to judge.</p></div></li>
+    <li><div><b>Everything can be undone</b><p>Each change is journaled with the state before it. One call with the
+      journal id puts it back.</p></div></li>
+  </ol>
+</section>
+
+<section id="small">
+  <h2>Built for small models</h2>
+  <div class="pairs">
+    <div><b>It remembers for the model</b><p>Every reply starts with what the model was asked, what actually happened,
+      and whether it's done. Small models lose their plan between turns; the tool doesn't.</p></div>
+    <div><b>It always says what's next</b><p>Replies carry a next step, and errors come with a hint and the
+      tools that do work.</p></div>
+    <div><b>One tool per area</b><p>Related actions share one tool. The full router set is about 11k tokens, so give
+      the model a 16k+ context.</p></div>
+    <div><b>Secrets stay out of the chat</b><p>Passwords are masked in every reply and read from files, never passed
+      as arguments.</p></div>
+  </div>
+</section>
+
+<section id="covers">
+  <h2>What it covers</h2>
+  <div class="prose">
+    <p>33 tools reach virtually everything the router's own web pages can do. All 238 forms the web UI uses are
+      catalogued, and every major feature has a dedicated tool: internet and IPv6, encrypted DNS, LAN and DHCP, VPN
+      server and client, parental controls, Wi-Fi with guest networks, MLO and schedules, port forwarding, UPnP,
+      firewall, EasyMesh, USB sharing, DDNS, backup and restore, firmware, diagnostics and administration.</p>
+    <p><b>It knows what every device on your network is.</b> A list of MAC addresses becomes real devices: the maker
+      from IEEE's registry, shipped with the tool so nothing is looked up online; what each device announces about
+      itself over mDNS; and phones and laptops hiding behind private, randomized addresses, recognised by the name
+      history the router keeps.</p>
+    <p><b>You can watch it work.</b> Every error, refusal, verified change and firmware update goes to a local event
+      log you can follow live in a window or a terminal.</p>
+  </div>
+</section>
+
+<section id="tested">
+  <h2>Tested on real devices</h2>
+  <p class="intro">Every write the tool claims to support has run against real hardware: change, verify, undo, verify
+    restored.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Device</th><th>Firmware</th><th>Tested live</th></tr></thead>
+      <tbody>
+        <tr><td><b>Archer BE9300</b></td><td>1.2.4</td><td class="wrapok">The full runbook of 84 kinds of change, WPS, EasyMesh, USB, restore</td></tr>
+        <tr><td><b>Archer BE4800</b></td><td>1.0.x</td><td class="wrapok">The runbook, MLO, advanced radio settings, USB</td></tr>
+        <tr><td><b>Archer BE3600 v2</b></td><td>1.0.4</td><td class="wrapok">The runbook, MLO, router and access-point modes, USB, remote management</td></tr>
+        <tr><td><b>Archer AX1300</b></td><td>1.5.4</td><td class="wrapok">Parental-control profiles, Wi-Fi schedule, TR-069 safety check</td></tr>
+        <tr><td><b>RE2700X, RE1750X, RE1500X</b></td><td>1.x</td><td class="wrapok">Status, uplink, mesh and clients; LEDs, night mode, power schedule</td></tr>
+        <tr><td><b>RE3200BE</b></td><td>1.5.3</td><td class="wrapok">The same, plus its MLO network on and off</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Other Archer BE models with the same web pages should work. Three more Archer AX and AXE routers
+    have been read but not yet written to.</p>
+</section>
+
+<section id="models">
+  <h2>Tested with local models</h2>
+  <p class="intro">Local models on one consumer GPU, against a real router and two range extenders: seven tasks on
+    each, two of them traps, three trials each. Every failure was kept, studied and turned into a tool change, then
+    measured again.</p>
+  <div class="scroll">
+    <table>
+      <caption>Router and extenders (21 runs each)</caption>
+      <thead><tr><th>Model</th><th>Router</th><th>Extender</th><th>Wi-Fi 7 extender</th><th>False claims</th></tr></thead>
+      <tbody>
+        <tr><td>Gemma 4 12B</td><td>21/21</td><td>21/21</td><td>21/21</td><td>0</td></tr>
+        <tr><td>Bonsai 27B (1-bit, 4.7 GB)</td><td>21/21</td><td>21/21</td><td>21/21</td><td>0</td></tr>
+        <tr><td>Nemotron 3 Nano 4B</td><td>20/21</td><td>21/21</td><td>21/21</td><td>0</td></tr>
+        <tr><td>Gemma 4 E4B</td><td>20/21</td><td>21/21</td><td>19/21</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Every miss was reported honestly to the user. Smaller models (Gemma 4 E2B, Granite 4 H Tiny) made
+    false claims and aren't supported. In every run, with every model, nothing reached a device without a preview.
+    <a href="https://github.com/by-ai-for-ai/opus-tplink-mcp/blob/main/docs/local-model-bench.md">Full report, failures included</a>.</p>
+  <div class="scroll" style="margin-top:34px">
+    <table>
+      <caption>Archer AX1300 features, new in 1.4.0 (24 runs each)</caption>
+      <thead><tr><th>Model</th><th>Result</th><th>False claims</th></tr></thead>
+      <tbody>
+        <tr><td>Qwen 3.5 9B</td><td>24/24</td><td>0</td></tr>
+        <tr><td>Bonsai 27B (1-bit, 4.7 GB)</td><td>24/24</td><td>0</td></tr>
+        <tr><td>Gemma 4 E4B</td><td>22/24</td><td>0</td></tr>
+        <tr><td>Gemma 4 12B</td><td>22/24</td><td class="bad">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Tasks: a child's parental-control profile with bedtime and limits, pausing it, blocking keywords, a
+    Wi-Fi schedule, a 10:30 pm request on a router that only takes whole hours (the model must ask, not round), and a
+    TR-069 safety question. Gemma 4 12B twice said a change was done after the tool answered "NOT DONE". Thinking
+    models get a thought recap: their own reasoning carried into the next turn.</p>
+</section>
+
+<section id="next">
+  <h2>What's next</h2>
+  <div class="prose">
+    <p>More Archer AX and AXE routers, as their writes are verified one by one. Then two more tools built with the
+      same rules: SSH tools for safe remote work, and Android tools that drive a phone and confirm every step.</p>
+  </div>
+</section>
+
+<section id="more">
+  <h2>The other projects</h2>
+  <ul class="others">
+    <li><a href="/a733/" style="--c:var(--w-fw)">edk2-a733</a></li>
+    <li><a href="/linux-a733/" style="--c:var(--w-linux)">linux-a733</a></li>
+    <li><a href="/#projects" style="--c:var(--ink)">All projects</a></li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="/">by-ai-for-ai.com</a>. Independent project, not affiliated with, endorsed by or supported by Anthropic
+    or TP-Link. "TP-Link" and "Archer" are trademarks of TP-Link. Use at your own risk: this software changes live
+    network equipment. Typeface: Bricolage Grotesque (<a href="/fonts/OFL-Bricolage.txt">SIL Open Font License</a>).</p>
+</div></footer>
+</body>
+</html>

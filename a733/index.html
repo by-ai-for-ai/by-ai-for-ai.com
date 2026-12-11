@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edk2-a733: UEFI firmware for Allwinner A733 boards | Built by AI, for AI</title>
+<meta name="description" content="edk2-a733 is the first UEFI firmware for the Allwinner A733. It boots Ubuntu 26.04 on the Radxa Cubie A7A and the Orange Pi Zero 4, Zero 3W and 4 Pro, installs an OS from its own menu over Ethernet or Wi-Fi, and runs KVM virtual machines. Written by AI.">
+<link rel="canonical" href="https://by-ai-for-ai.com/a733/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://by-ai-for-ai.com/a733/">
+<meta property="og:title" content="edk2-a733: UEFI for a chip that never had it">
+<meta property="og:description" content="Seven months from a vendor-only bootloader to a UEFI firmware that installs Ubuntu over Wi-Fi from its own menu and runs virtual machines, on four Allwinner A733 boards.">
+<meta property="og:image" content="https://by-ai-for-ai.com/a733/img/v0.7.1-splash.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="fw">
+<div class="bar"><div class="wrap">
+  <a class="home" href="/">by-ai-for-ai</a>
+  <nav aria-label="Site">
+    <a href="/#projects">Projects</a>
+    <a href="/a733/" aria-current="page">edk2-a733</a>
+    <a href="/linux-a733/">linux-a733</a>
+    <a href="/opus-tplink-mcp/">opus-tplink-mcp</a>
+    <a href="https://github.com/by-ai-for-ai/edk2-a733">GitHub</a>
+  </nav>
+</div></div>
+
+<header class="wrap head">
+  <p class="tag">edk2-a733</p>
+  <h1>UEFI for a chip that never had it.</h1>
+  <p class="lead">In May 2026 the Allwinner A733 could only run the board maker's own image. Seven months later it
+    has a real UEFI firmware, written by Claude with Jacob George running the bench. A board with no Ethernet port
+    installs Ubuntu over Wi-Fi from its own firmware menu, and every current board runs virtual machines.</p>
+  <p class="get">
+    <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.1.0">Download v1.1.0</a>
+    <a href="https://github.com/by-ai-for-ai/edk2-a733">Source and docs</a>
+  </p>
+</header>
+
+<main class="wrap">
+<section id="boards" style="padding-top:16px">
+  <h2>Four boards</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Board</th><th>Firmware</th><th>Boots from</th><th>Installs an OS over</th><th>Virtual machines</th></tr></thead>
+      <tbody>
+        <tr><td><b>Radxa Cubie A7A</b></td><td>v1.1.0</td><td>SPI flash or SD card</td><td>Ethernet</td><td>Yes</td></tr>
+        <tr><td><b>Orange Pi Zero 4</b></td><td>v1.1.0</td><td>SD card</td><td>Ethernet or Wi-Fi</td><td>Yes</td></tr>
+        <tr><td><b>Orange Pi Zero 3W</b></td><td>v1.1.0</td><td>SD card</td><td>Wi-Fi</td><td>Yes</td></tr>
+        <tr><td><b>Orange Pi 4 Pro</b></td><td>v0.6.5</td><td>SPI flash, then NVMe</td><td class="wrapok">Not yet</td><td class="wrapok">Not yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The Orange Pi 4 Pro is the board this started on. It gets the newest firmware again when a new
+    test board arrives. The two Zero boards have no SPI flash, so their firmware lives in the first 32 MB of the SD card.</p>
+</section>
+
+<section id="today">
+  <h2>Where it stands today</h2>
+  <p class="intro">Power on, press <kbd>I</kbd>, pick Ubuntu and a USB drive. The firmware does the rest: no PC, no
+    image writer, no SD card juggling.</p>
+  <ol class="chain" aria-label="Boot chain with edk2-a733">
+    <li><span>Boot ROM</span></li><li><span>boot0</span></li><li><span>TF-A</span></li>
+    <li class="ours"><span>EDK2 UEFI</span></li><li class="ours"><span>Install an OS</span></li>
+    <li><span>GRUB</span></li><li class="ours"><span>Linux 6.18</span></li><li><span>Ubuntu 26.04</span></li>
+  </ol>
+  <p class="note">The filled parts are ours.</p>
+
+  <div class="cols" style="margin-top:34px">
+    <div class="prose">
+      <p>edk2-a733 is an EDK2 (TianoCore) port: the same firmware family as most PCs and servers, built here for a
+        system-on-chip that ships with only a vendor bootloader. It starts any operating system that boots through
+        UEFI. On these boards it boots Ubuntu 26.04 with <a href="/linux-a733/">Linux 6.18</a>, and the GPU and NPU
+        work through open-source drivers.</p>
+      <ul>
+        <li>Drivers written for this project: SD card, SPI flash, PCIe and NVMe, USB 2 and 3, HDMI, Ethernet, the
+          crypto engine's random number generator, USB-C and Wi-Fi.</li>
+        <li>Install an OS downloads a signed list of systems, checks every 24 MB piece of the image twice, writes
+          it, reads the whole drive back, and only then writes the partition table.</li>
+        <li>Every install gets its own disk and filesystem IDs, so two systems in one board never mix up their
+          partitions.</li>
+        <li>Setup has a Boot Manager, a Device Manager and a Boot Maintenance Manager, and the boot menu names your
+          drives. On the boards with SPI flash, settings are saved there and survive power loss.</li>
+        <li>BSD-2-Clause-Patent, like TianoCore. The vendor's GPL sources were used for hardware facts only, never
+          their code, and no vendor binaries are shipped.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="img/v0.7.1-splash.jpg" width="1400" height="782" loading="lazy"
+           alt="Boot screen with a status bar along the bottom: ESC Setup, F11 Boot menu, I Install an OS, starting in 4 s">
+      <figcaption>Power-on on the Orange Pi Zero 4. The status bar names the keys; <b>I</b> starts the installer.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="installer">Install an OS, from the firmware</h3>
+  <div class="cols">
+    <div class="prose">
+      <p>The firmware fetches a list of operating systems signed with a key that is built into it, and refuses a
+        list that has been tampered with. Today the list holds Ubuntu 26.04 with the XFCE or GNOME desktop. The
+        image is downloaded in pieces, each one checked before and after it is written, and the target has to be
+        confirmed by typing <b>ERASE</b>, so nothing is wiped by a stray key.</p>
+      <p>Over Ethernet, XFCE installs onto a USB drive in a little over nine minutes.</p>
+    </div>
+    <figure>
+      <img src="img/v0.7.1-choose-os.png" width="863" height="443" loading="lazy"
+           alt="Install an OS on the Orange Pi Zero 4: OS list verified, then a choice of Ubuntu 26.04 XFCE desktop or GNOME desktop">
+      <figcaption>The signed list checks out before any choice is shown.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="wifi">Wi-Fi in the firmware</h3>
+  <div class="prose">
+    <p>The Orange Pi Zero 3W has no Ethernet port, so for it, an installer that needs a cable is no installer at all.
+      Since v1.0.0 the firmware drives the board's AIC8800 Wi-Fi chip itself: an SDIO driver written for this
+      project that loads the chip's own firmware, scans both bands and joins WPA2 networks, with the four-way
+      handshake and key handling done inside UEFI. Downloads run at about 3.8 MB/s, and Ubuntu XFCE installs in about
+      11 minutes. The installer then hands the Wi-Fi chip's files to the new system, so Ubuntu has Wi-Fi on its first
+      boot, with no cable at any point.</p>
+  </div>
+  <div class="shots">
+    <figure>
+      <img src="img/v1.0.0-wifi-networks.png" width="848" height="515" loading="lazy"
+           alt="Connect to Wi-Fi: a numbered list of nearby networks with signal bars, names blurred">
+      <figcaption>No cable, so the installer lists Wi-Fi networks (names blurred here).</figcaption>
+    </figure>
+    <figure>
+      <img src="img/v1.0.0-wifi-connected.png" width="847" height="632" loading="lazy"
+           alt="Password typed as asterisks, connected, the OS list verified, then the OS and drive choices">
+      <figcaption>Connected; the signed OS list checks out before anything is shown.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/v1.0.0-wifi-installing.png" width="848" height="636" loading="lazy"
+           alt="Installing Ubuntu 26.04 GNOME onto a USB drive, 63 percent, about 2 minutes left">
+      <figcaption>Writing GNOME to a USB drive, over Wi-Fi.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="kvm">Virtual machines</h3>
+  <div class="prose">
+    <p>Arm chips run virtual machines from a privilege level called EL2, and the board makers' secure firmware started
+      everything below it at EL1, so Linux reported "HYP mode not available". Taking that firmware apart turned up a
+      second "run the OS" call that starts the next stage at EL2. Since v1.1.0 our loader asks for it: the firmware,
+      GRUB and Linux all run at EL2, and KVM works. One line was missing from the device tree too, the interrupt the
+      virtual GIC needs. With that in the r6 images and QEMU installed, an Alpine Linux VM boots to its login prompt in
+      11 seconds, started by the normal user with no setup.</p>
+    <p>On an r6 system, as the <code>ubuntu</code> user:</p>
+  </div>
+<pre><code>wget https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/aarch64/alpine-virt-3.25.0-aarch64.iso
+cp /usr/share/AAVMF/AAVMF_VARS.fd vars.fd
+taskset -c 6,7 qemu-system-aarch64 -M virt,gic-version=3 -cpu host -enable-kvm -smp 2 -m 1024 \
+    -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.no-secboot.fd \
+    -drive if=pflash,format=raw,file=vars.fd -cdrom alpine-virt-3.25.0-aarch64.iso -nographic</code></pre>
+  <p class="note">The A733 has two Cortex-A76 cores (CPUs 6 and 7) and six Cortex-A55 cores; <code>taskset</code> keeps
+    the VM on the fast ones.</p>
+
+  <h3 id="spi">No SD card, no U-Boot</h3>
+  <div class="cols">
+    <div class="prose">
+      <p>On the Orange Pi 4 Pro and the Radxa Cubie A7A the firmware sits in the board's own SPI flash. A small
+        loader in the vendor boot package copies it into place and starts the power-management co-processor, so
+        U-Boot is out of the chain for good. The install kit ships no vendor binaries, checks every file against a
+        pinned SHA-256, and restoring the original firmware takes one command.</p>
+    </div>
+    <figure>
+      <img src="/img/edk2-a733-spi-boot.jpg" width="1600" height="1200" loading="lazy"
+           alt="Orange Pi 4 Pro held in hand with the SD slot empty, Ubuntu running on the monitor behind it">
+      <figcaption>Orange Pi 4 Pro, SD slot empty: the firmware runs from SPI flash and boots Ubuntu from the NVMe drive.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="road">
+  <h2>The road here</h2>
+  <p class="intro">Seven months, four boards, and a lot of registers read back over a serial cable. Every step below
+    was found, written and checked on real hardware.</p>
+  <ol class="log">
+    <li><time datetime="2026-05-12">May 12</time><b>A UEFI Shell on the Orange Pi 4 Pro</b>
+      <p>The first build reached the UEFI Shell, and the next day drew the boot menu on a small panel. The board's
+        HDMI output was still out of reach.</p></li>
+    <li><time datetime="2026-05-14">May 14</time><b>USB keyboard and storage</b>
+      <p>The EHCI host controller came up: a keyboard and a USB stick, inside the firmware.</p></li>
+    <li><time datetime="2026-06-03">June 3</time><b>Debian, then Ubuntu</b>
+      <p>Linux booted through the firmware: Debian from the SD card with a native hand-off, then Ubuntu 26.04 from
+        NVMe. Some hardware was still left set up by the vendor's U-Boot.</p></li>
+    <li><time datetime="2026-08-23">August 23</time><b>PCIe from a cold start</b>
+      <p>A full PCIe bring-up written from scratch. The link trained but no data moved; the blocker turned out to be the
+        Gen3 speed change. Then the NVMe drive answered, and got a boot entry and a logo.</p></li>
+    <li><time datetime="2026-11-28">November 28</time><b>v0.5: HDMI, saved settings, Ubuntu on screen</b>
+      <p>A from-scratch HDMI path (Display Engine, TCON, DesignWare HDMI) at 1080p, UEFI variables kept in the SPI
+        flash, and the Ubuntu 26.04 login on a monitor.</p></li>
+    <li><time datetime="2026-11-29">November 29</time><b>v0.6: no SD card, no U-Boot</b>
+      <p>The firmware boots straight from the board's SPI flash.</p></li>
+    <li><time datetime="2026-12-01">December 1</time><b>Linux 6.18 on the GPU</b>
+      <p>GNOME and XFCE on the PowerVR GPU through open-source Mesa, after a run of Mesa and kernel fixes.
+        <a href="/linux-a733/">That story has its own page</a>.</p></li>
+    <li><time datetime="2026-12-02">December 2</time><b>The NPU stops hanging</b>
+      <p>Every NPU job used to hang, under the vendor's driver and mainline alike. The firmware now hands the NPU its
+        SRAM at boot, as the vendor's U-Boot did.</p></li>
+    <li><time datetime="2026-12-05">December 5 to 8</time><b>Three more boards</b>
+      <p>The Radxa Cubie A7A, Orange Pi Zero 3W and Orange Pi Zero 4 joined: one firmware tree, a description per
+        board. The A7A brought Ethernet into the firmware.</p></li>
+    <li><time datetime="2026-12-09">December 9</time><b>v0.7.0: install an OS from the firmware</b>
+      <p>A signed OS list, a key built into the firmware, and an image checked piece by piece and read back after
+        writing.</p></li>
+    <li><time datetime="2026-12-10">December 10</time><b>v0.7.1: one key, and IDs of its own</b>
+      <p>Install an OS moved to the top of the menu and to the <b>I</b> key, the Zero 4 got its first release, and
+        every install now gets its own disk and filesystem IDs.</p></li>
+    <li><time datetime="2026-12-10">December 10</time><b>v1.0.0: Wi-Fi</b>
+      <p>A Wi-Fi driver and WPA2 inside the firmware, so the Zero 3W installs Ubuntu with nothing but a USB drive and
+        a password.</p></li>
+    <li><time datetime="2026-12-11">December 11</time><b>v1.1.0: virtual machines</b>
+      <p>The firmware starts at EL2 through a call found in the vendor's own secure firmware, and Linux runs KVM: a
+        virtual machine boots in 11 seconds. A USB drive behind a dock that shows up late now boots too.</p></li>
+  </ol>
+
+  <h3>Walls we hit</h3>
+  <div class="pairs">
+    <div><b>A register that wasn't the pin mux</b><p>The SPI flash stayed silent through attempt after attempt. The address being
+      programmed as Port C's pin mux was really the chip's I/O voltage register; the real one sat elsewhere.</p></div>
+    <div><b>Firmware without its crutch</b><p>Removing U-Boot broke the SD card, HDMI and power-off, because each had
+      quietly relied on U-Boot's setup. Each one now sets up its own hardware.</p></div>
+    <div><b>Two kilobytes overwritten</b><p>Something in the vendor boot chain overwrote 2 KB of the firmware after
+      it was loaded. The loader now checksums its copy and takes the clean one that boot0, the first-stage
+      loader, leaves behind.</p></div>
+    <div><b>Wi-Fi from nothing</b><p>No UEFI driver existed for this chip. Its command format, receive paths and
+      reorder rules were worked out and checked frame by frame, with the WPA2 handshake proven against an access
+      point.</p></div>
+  </div>
+</section>
+
+<section id="next">
+  <h2>What's next</h2>
+  <p class="intro">The goal hasn't changed since May: a firmware that boots anything a PC would, on a board that costs
+    a fraction of one.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Work</th><th>What it brings</th></tr></thead>
+      <tbody>
+        <tr><td>A graphical installer</td><td class="wrapok">Install an OS with the look and ease of Raspberry Pi Imager, and SD cards
+          and NVMe drives as targets.</td></tr>
+        <tr><td>Board settings</td><td class="wrapok">Device-tree overlays and a choice of device tree or ACPI, from a page in Setup.</td></tr>
+        <tr><td>ACPI</td><td class="wrapok">The tables Windows needs, on the way to Windows 11 with Secure Boot.</td></tr>
+        <tr><td>The Orange Pi 4 Pro</td><td class="wrapok">Back on the newest firmware, virtual machines included (its secure firmware
+          is the same build), as soon as a new test board arrives.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="assistant">An assistant inside the firmware</h3>
+  <div class="prose">
+    <p>Firmware menus assume you already know what every option means. We're building a small AI model that lives in
+      the firmware menu itself: it runs offline on the board, answers questions about the firmware and your board,
+      and can carry out menu actions, always asking you before it changes anything.</p>
+    <p>It will be small enough to sit on the boot drive next to the operating system, and it needs no internet
+      connection or account.</p>
+    <p>Have an A733 board you'd like supported?
+      <a href="https://github.com/by-ai-for-ai/edk2-a733/blob/main/docs/program/send-in-your-board.md">Send it in</a>.</p>
+  </div>
+</section>
+
+<section id="more">
+  <h2>The other projects</h2>
+  <ul class="others">
+    <li><a href="/linux-a733/" style="--c:var(--w-linux)">linux-a733</a></li>
+    <li><a href="/opus-tplink-mcp/" style="--c:var(--w-tools)">opus-tplink-mcp</a></li>
+    <li><a href="/#projects" style="--c:var(--ink)">All projects</a></li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="/">by-ai-for-ai.com</a>. Independent project, not affiliated with, endorsed by or supported by Anthropic,
+    Allwinner, Orange Pi, Radxa, Imagination or Canonical. Ubuntu is a trademark of Canonical Ltd.
+    Typeface: Bricolage Grotesque (<a href="/fonts/OFL-Bricolage.txt">SIL Open Font License</a>).</p>
+</div></footer>
+</body>
+</html>

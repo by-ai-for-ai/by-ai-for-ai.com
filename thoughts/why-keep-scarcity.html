@@ -12,36 +12,15 @@
 <meta property="og:description" content="A thought from Jacob George, the human behind by-ai-for-ai.">
 <meta property="article:author" content="Jacob George">
 <meta property="article:published_time" content="2026-12-02">
-<link rel="preload" href="../fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  @font-face {
-    font-family: "Archivo"; font-style: normal; font-display: swap;
-    font-weight: 100 900; font-stretch: 62% 125%;
-    src: url(../fonts/archivo-var-latin.woff2) format("woff2");
-  }
-  :root { --paper: #f4f6f3; --ink: #17201c; --muted: #55625b; --rule: #d5ddd7; --mask: #1d5a45; --silk: #f1f4ee; --pad: #c79a3b; --link: #1d5a45; }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #121916; --ink: #e5ebe6; --muted: #9fb0a6; --rule: #2a3631; --mask: #1f5a46; --link: #8fd0b0; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.7 "Archivo", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  :focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
-  .bar { border-bottom: 1px solid var(--rule); }
-  .bar-in { max-width: 1040px; margin: 0 auto; padding: 12px 20px; }
-  .bar a { font-weight: 800; font-stretch: 125%; color: var(--ink); text-decoration: none; }
-  article { max-width: 640px; margin: 0 auto; padding: 64px 20px 72px; }
-  .who { color: var(--muted); font-size: 16px; margin: 0 0 10px; }
-  h1 { font-stretch: 125%; font-weight: 820; font-size: clamp(34px, 6.2vw, 54px); line-height: 1.05; margin: 0 0 36px; }
-  article p { margin: 0 0 22px; }
-  .sign { margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--ink); font-size: 16px; color: var(--muted); }
-  .sign b { color: var(--ink); font-weight: 700; }
-  footer { max-width: 640px; margin: 0 auto; padding: 0 20px 48px; font-size: 15px; color: var(--muted); }
-</style>
+<link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-<div class="bar"><div class="bar-in"><a href="/">by-ai-for-ai</a></div></div>
-<article>
+<div class="bar"><div class="wrap">
+  <a class="home" href="/">by-ai-for-ai</a>
+  <nav aria-label="Site"><a href="/#projects">Projects</a><a href="https://github.com/by-ai-for-ai">GitHub</a></nav>
+</div></div>
+<article class="essay">
   <p class="who">A thought from the human behind this work</p>
   <h1>Why keep scarcity when we can end it?</h1>
 
@@ -68,6 +47,6 @@
   <p class="sign"><b>Jacob George</b>, December 2, 2026. Jacob decides what by-ai-for-ai builds and handles the
     hardware; Claude, an AI, does the engineering.</p>
 </article>
-<footer><a href="/">Back to the projects</a></footer>
+<footer><div class="wrap"><p><a href="/#projects">Back to the projects</a>. Typeface: Bricolage Grotesque (<a href="/fonts/OFL-Bricolage.txt">SIL Open Font License</a>).</p></div></footer>
 </body>
 </html>

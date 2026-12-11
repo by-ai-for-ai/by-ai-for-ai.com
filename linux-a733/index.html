@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linux-a733: Linux 6.18 for Allwinner A733 boards | Built by AI, for AI</title>
+<meta name="description" content="linux-a733 brings Linux 6.18 to Allwinner A733 boards in place of the vendor's 5.15 kernel: GNOME and XFCE on the PowerVR GPU through open-source Mesa, the NPU on mainline etnaviv, Wi-Fi, NVMe and KVM. Written by AI.">
+<link rel="canonical" href="https://by-ai-for-ai.com/linux-a733/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://by-ai-for-ai.com/linux-a733/">
+<meta property="og:title" content="linux-a733: a current kernel for the Allwinner A733">
+<meta property="og:description" content="Linux 6.18 with the PowerVR GPU and the NPU working on open-source drivers, on boards that shipped with a 5.15 vendor kernel.">
+<meta property="og:image" content="https://by-ai-for-ai.com/img/gpu-6.18-about.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="linux">
+<div class="bar"><div class="wrap">
+  <a class="home" href="/">by-ai-for-ai</a>
+  <nav aria-label="Site">
+    <a href="/#projects">Projects</a>
+    <a href="/a733/">edk2-a733</a>
+    <a href="/linux-a733/" aria-current="page">linux-a733</a>
+    <a href="/opus-tplink-mcp/">opus-tplink-mcp</a>
+    <a href="https://github.com/by-ai-for-ai/linux-a733">GitHub</a>
+  </nav>
+</div></div>
+
+<header class="wrap head">
+  <p class="tag">linux-a733</p>
+  <h1>A current kernel, and the GPU on open drivers.</h1>
+  <p class="lead">Allwinner A733 boards ship with a vendor Linux 5.15. linux-a733 is Linux 6.18, the current
+    long-term kernel, for the same boards. It boots through <a href="/a733/">our UEFI firmware</a>, draws GNOME and
+    XFCE on the PowerVR GPU through open-source Mesa, and runs neural networks on the NPU.</p>
+  <p class="get">
+    <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.1.0">Ubuntu images with this kernel</a>
+    <a href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.1">Kernel release v0.1.1</a>
+    <a href="https://github.com/by-ai-for-ai/linux-a733">Source</a>
+  </p>
+</header>
+
+<main class="wrap">
+<section id="get" style="padding-top:16px">
+  <h2>How to get it</h2>
+  <div class="prose">
+    <p>The easy way is not to build anything: the Ubuntu 26.04 images published with the firmware carry this kernel,
+      Mesa with the GPU fixes, and the board's Wi-Fi and Bluetooth setup. The firmware's Install an OS menu downloads
+      and writes them for you. The newest set is r6, for the Radxa Cubie A7A and the Orange Pi Zero 4, Zero 3W and
+      4 Pro.</p>
+    <p>The tagged kernel release, v0.1.1, is a pre-release for the Orange Pi 4 Pro: kernel, modules and device tree,
+      Mesa, board userspace and the GPL sources. The device trees and patches for the other three boards are in the
+      repository.</p>
+  </div>
+</section>
+
+<section id="works">
+  <h2>What works</h2>
+  <div class="cols">
+    <figure>
+      <img src="/img/gpu-6.18-about.jpg" width="2000" height="1493" loading="lazy"
+           alt="GNOME Settings, System Details: Orange Pi 4 Pro, firmware v0.6.3, Linux 6.18.65-a733, Wayland, graphics zink Vulkan 1.2 (PowerVR B-Series BXM-4-64 MC1)">
+      <figcaption>December 1, 2026: GNOME on Linux 6.18, composited on the Imagination PowerVR BXM-4-64.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Measured on the Orange Pi 4 Pro, where the bring-up was done one subsystem at a time:</p>
+      <ul>
+        <li><b>GPU:</b> the kernel's <code>powervr</code> driver with Mesa 26.3.1: Vulkan 1.2, and OpenGL through
+          Zink. GNOME, Wayland apps, XFCE and X11 apps are accelerated with no special settings.</li>
+        <li><b>NPU:</b> mainline <code>etnaviv</code> with Mesa's Teflon delegate. MobileNetV1 gives the same answer
+          as the CPU in 5.9 ms, against 27 ms on four CPU cores.</li>
+        <li><b>Storage:</b> NVMe over PCIe Gen3 at about 620 MB/s, SD card, and the firmware's SPI flash, which can
+          be read and updated from Linux.</li>
+        <li><b>Network:</b> gigabit Ethernet, Wi-Fi 6 on both bands, Bluetooth.</li>
+        <li><b>Display and sound:</b> HDMI with audio, tested up to 3440x1440.</li>
+        <li><b>CPU:</b> all 8 cores with frequency scaling, the two big cores up to 2002 MHz.</li>
+        <li><b>Virtual machines:</b> KVM, with firmware v1.1.0 and the r6 device trees.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">The kernel never moves a voltage it shouldn't: every power rail is pinned to the value it has when
+    the firmware hands over, measured on the board. Only the two CPU rails change, within their table.</p>
+</section>
+
+<section id="built">
+  <h2>How it is built</h2>
+  <div class="prose">
+    <p>Nothing here is a fork of the kernel. One script fetches pinned inputs, checks them and applies our patches:</p>
+  </div>
+  <ol class="steps">
+    <li><div><b>Linux 6.18.65 from kernel.org</b><p>Checked against a pinned SHA-256.</p></div></li>
+    <li><div><b>alexcaoys/allwinner-bsp</b><p>The A733 vendor drivers ported to Linux 6.18 by its author, with Radxa's
+      device trees. This project stands on that work.</p></div></li>
+    <li><div><b>Our patches and device trees</b><p>API updates for the latest 6.18 stable release, the driver fixes
+      below, and a device tree for each board, built from the makers' own board facts and measurements on the
+      bench.</p></div></li>
+    <li><div><b>The AIC8800 Wi-Fi driver</b><p>Built out of tree from Radxa's package, with our port to 6.18. Its
+      firmware is not GPL and is never shipped here.</p></div></li>
+  </ol>
+<pre style="margin-top:22px"><code>sudo apt install build-essential gcc-aarch64-linux-gnu flex bison bc libssl-dev libelf-dev
+./build.sh</code></pre>
+</section>
+
+<section id="fixes">
+  <h2>Bugs found on the way</h2>
+  <p class="intro">Getting a desktop on screen meant fixing other people's code as well as writing ours. The ones
+    that mattered most:</p>
+  <div class="pairs">
+    <div><b>A login screen with "No GPUs found"</b><p>Ubuntu's copy of a Raspberry Pi Vulkan driver leaked a handle
+      to the display device on every other board, which stopped the GNOME login screen. Our Mesa build carries the
+      fixed driver.</p></div>
+    <div><b>No OpenGL for any GTK 4 app</b><p>Without OpenGL ES 1 in the build, no display configuration had the
+      default type, so GTK 4 apps got no GPU at all.</p></div>
+    <div><b>A GPU that rebuilt its buffers every frame</b><p>Mesa's PowerVR driver rebuilt its tiling data on every
+      render. With that removed, a frame went from about 4.8 ms to 2.9 ms and the desktop felt at least ten times
+      faster.</p></div>
+    <div><b>X11 drawing through the CPU</b><p>A missing vertex format sent every rectangle, copy and glyph through a
+      CPU conversion. Fixed, fills went from 95 to 266 a second and text got 20 times faster.</p></div>
+    <div><b>Operating points at 0 volts</b><p>The CPU frequency tables held points "at 0 volts" for a crystal this
+      board doesn't have. They are gone, and every remaining point carries its real voltage.</p></div>
+    <div><b>A heap overwrite in the USB driver</b><p>The vendor driver wrote a 35-byte message into a 16-byte
+      buffer on every role change. Found with the kernel's own memory debugging.</p></div>
+    <div><b>SD and Wi-Fi at a quarter speed</b><p>A clock rate doubled itself on every update until it hit a cap,
+      leaving the SD card and Wi-Fi at 12 MHz. Fixed: SD reads went from 6 to 24 MB/s.</p></div>
+    <div><b>Weekly disk errors</b><p>The SD driver claimed a feature it didn't implement, so TRIM returned early
+      and the next command hit a busy card. Dropped, as upstream does.</p></div>
+  </div>
+  <p class="note">A GPU driver fix we asked the kernel's stable team to backport is queued for Linux 6.18 and 6.12.</p>
+</section>
+
+<section id="open">
+  <h2>Still open</h2>
+  <div class="prose">
+    <ul>
+      <li>The SD card runs at 3.3 V high speed, about 24 MB/s. The faster UHS modes aren't enabled yet.</li>
+      <li>Wi-Fi throughput is held back by the driver's SDIO handling, well below what the radio links at.</li>
+      <li>Bluetooth often needs a chip reset after boot before it answers; the images do this automatically.</li>
+      <li>OpenGL runs through Zink on a young Vulkan driver, so GNOME is noticeably heavier than XFCE.</li>
+      <li>No eMMC yet.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="more">
+  <h2>The other projects</h2>
+  <ul class="others">
+    <li><a href="/a733/" style="--c:var(--w-fw)">edk2-a733</a></li>
+    <li><a href="/opus-tplink-mcp/" style="--c:var(--w-tools)">opus-tplink-mcp</a></li>
+    <li><a href="/#projects" style="--c:var(--ink)">All projects</a></li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="/">by-ai-for-ai.com</a>. Independent project, not affiliated with, endorsed by or supported by Anthropic,
+    Allwinner, Orange Pi, Radxa, Imagination or Canonical. Ubuntu is a trademark of Canonical Ltd. The kernel patches are
+    GPL-2.0; the Mesa patches are MIT.
+    Typeface: Bricolage Grotesque (<a href="/fonts/OFL-Bricolage.txt">SIL Open Font License</a>).</p>
+</div></footer>
+</body>
+</html>
