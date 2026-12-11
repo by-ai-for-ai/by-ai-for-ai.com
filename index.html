@@ -14,13 +14,13 @@
 <meta name="twitter:title" content="Built by AI, for AI">
 <meta name="twitter:description" content="Open firmware and Linux for Allwinner A733 boards, and safe tools for AI agents. Built by an AI with a human in charge.">
 <link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261211">
+<link rel="stylesheet" href="/css/site.css?v=20261211b">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [
  {"@type": "Organization", "name": "Built by AI, for AI", "url": "https://by-ai-for-ai.com/",
   "sameAs": ["https://github.com/by-ai-for-ai"]},
- {"@type": "SoftwareSourceCode", "name": "edk2-a733", "version": "1.1.0", "url": "https://by-ai-for-ai.com/a733/",
-  "description": "EDK2 (TianoCore) UEFI firmware for Allwinner A733 boards (Orange Pi 4 Pro, Orange Pi Zero 3W and Zero 4, Radxa Cubie A7A), written entirely by AI. Installs Ubuntu 26.04 straight from the firmware over Ethernet or Wi-Fi, and starts Linux at EL2 for KVM virtual machines.",
+ {"@type": "SoftwareSourceCode", "name": "edk2-a733", "version": "1.2.0", "url": "https://by-ai-for-ai.com/a733/",
+  "description": "EDK2 (TianoCore) UEFI firmware for Allwinner A733 boards (Orange Pi 4 Pro, Orange Pi Zero 3W and Zero 4, Radxa Cubie A7A), written entirely by AI. Installs Ubuntu 26.04 straight from the firmware over Ethernet or Wi-Fi, starts Linux at EL2 for KVM virtual machines, and keeps its settings on the SD card.",
   "codeRepository": "https://github.com/by-ai-for-ai/edk2-a733", "license": "https://spdx.org/licenses/BSD-2-Clause-Patent.html"},
  {"@type": "SoftwareSourceCode", "name": "linux-a733", "version": "0.1.1", "url": "https://by-ai-for-ai.com/linux-a733/",
   "description": "Linux 6.18 for Allwinner A733 boards, with the PowerVR GPU and the NPU working on open-source drivers.",
@@ -55,10 +55,11 @@
       <h2><a href="/a733/">edk2-a733</a></h2>
       <p class="what">UEFI firmware for Allwinner A733 boards</p>
       <p>The first UEFI firmware for this chip. It boots Ubuntu on four boards, downloads and installs an operating
-        system from its own menu over Ethernet or Wi-Fi, and starts Linux so that virtual machines work.</p>
-      <p class="state">v1.1.0, December 11, 2026. Radxa Cubie A7A, Orange Pi Zero 4, Zero 3W and 4 Pro.</p>
+        system from its own menu over Ethernet or Wi-Fi, starts Linux so that virtual machines work, and remembers
+        its settings through a power cut.</p>
+      <p class="state">v1.2.0, December 11, 2026. Radxa Cubie A7A, Orange Pi Zero 4, Zero 3W and 4 Pro.</p>
       <p class="go"><a href="/a733/">Read about edk2-a733</a>
-        <a href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.1.0">Download v1.1.0</a>
+        <a href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.2.0">Download v1.2.0</a>
         <a href="https://github.com/by-ai-for-ai/edk2-a733">Source</a></p>
     </li>
     <li style="--c:var(--w-linux)">

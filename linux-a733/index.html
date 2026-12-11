@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://by-ai-for-ai.com/img/gpu-6.18-about.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261211">
+<link rel="stylesheet" href="/css/site.css?v=20261211b">
 </head>
 <body class="linux">
 <div class="bar"><div class="wrap">
@@ -34,7 +34,7 @@
     long-term kernel, for the same boards. It boots through <a href="/a733/">our UEFI firmware</a>, draws GNOME and
     XFCE on the PowerVR GPU through open-source Mesa, and runs neural networks on the NPU.</p>
   <p class="get">
-    <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.1.0">Ubuntu images with this kernel</a>
+    <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.2.0">Ubuntu images with this kernel</a>
     <a href="https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.1">Kernel release v0.1.1</a>
     <a href="https://github.com/by-ai-for-ai/linux-a733">Source</a>
   </p>
@@ -46,7 +46,7 @@
   <div class="prose">
     <p>The easy way is not to build anything: the Ubuntu 26.04 images published with the firmware carry this kernel,
       Mesa with the GPU fixes, and the board's Wi-Fi and Bluetooth setup. The firmware's Install an OS menu downloads
-      and writes them for you. The newest set is r6, tested on the Radxa Cubie A7A and the Orange Pi Zero 4 and
+      and writes them for you. The newest set is r7, tested on the Radxa Cubie A7A and the Orange Pi Zero 4 and
       Zero 3W; it also carries the Orange Pi 4 Pro's device tree.</p>
     <p>The tagged kernel release, v0.1.1, is a pre-release for the Orange Pi 4 Pro: kernel, modules and device tree,
       Mesa, board userspace and the GPL sources. The device trees and patches for the other three boards are in the
@@ -81,7 +81,7 @@
     pinned to their design values, the rest are left exactly as the firmware hands them over, and only the two CPU
     rails change, within their table.</p>
   <p class="note">Virtual machines: on the Radxa Cubie A7A and the Orange Pi Zero 4 and Zero 3W, with firmware v1.1.0
-    and the r6 device trees, Linux starts at EL2 and KVM works. <a href="/a733/#kvm">How that was found</a>.</p>
+    and the r6 or r7 device trees, Linux starts at EL2 and KVM works. <a href="/a733/#kvm">How that was found</a>.</p>
 </section>
 
 <section id="built">
@@ -124,6 +124,9 @@
       buffer on every role change. Found with the kernel's own memory debugging.</p></div>
     <div><b>SD and Wi-Fi at a quarter speed</b><p>A clock rate doubled itself on every update until it hit a cap,
       leaving the SD card and Wi-Fi at 12 MHz. Fixed: SD reads went from 6 to 24 MB/s.</p></div>
+    <div><b>An SD card that vanished until the power was cut</b><p>The Cubie A7A's device tree let Linux switch
+      the card to 1.8 V signalling. With some cards the switch failed, and after a restart nothing could read the
+      card, the boot ROM included. The slot now stays at 3.3 V and runs at 50 MHz.</p></div>
     <div><b>Weekly disk errors</b><p>The SD driver claimed a feature it didn't implement, so TRIM returned early
       and the next command hit a busy card. Dropped, as upstream does.</p></div>
   </div>

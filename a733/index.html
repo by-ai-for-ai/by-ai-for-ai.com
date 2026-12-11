@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://by-ai-for-ai.com/a733/img/v0.7.1-splash.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261211">
+<link rel="stylesheet" href="/css/site.css?v=20261211b">
 </head>
 <body class="fw">
 <div class="bar"><div class="wrap">
@@ -34,7 +34,7 @@
     has a real UEFI firmware, written by Claude with Jacob George running the bench. A board with no Ethernet port
     installs Ubuntu over Wi-Fi from its own firmware menu, and every current board runs virtual machines.</p>
   <p class="get">
-    <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.1.0">Download v1.1.0</a>
+    <a class="primary" href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.2.0">Download v1.2.0</a>
     <a href="https://github.com/by-ai-for-ai/edk2-a733">Source and docs</a>
   </p>
 </header>
@@ -46,9 +46,9 @@
     <table>
       <thead><tr><th>Board</th><th>Firmware</th><th>Boots from</th><th>Installs an OS over</th><th>Virtual machines</th></tr></thead>
       <tbody>
-        <tr><td><b>Radxa Cubie A7A</b></td><td>v1.1.0</td><td>SPI flash or SD card</td><td>Ethernet</td><td>Yes</td></tr>
-        <tr><td><b>Orange Pi Zero 4</b></td><td>v1.1.0</td><td>SD card</td><td>Ethernet or Wi-Fi</td><td>Yes</td></tr>
-        <tr><td><b>Orange Pi Zero 3W</b></td><td>v1.1.0</td><td>SD card</td><td>Wi-Fi</td><td>Yes</td></tr>
+        <tr><td><b>Radxa Cubie A7A</b></td><td>v1.2.0</td><td>SPI flash or SD card</td><td>Ethernet</td><td>Yes</td></tr>
+        <tr><td><b>Orange Pi Zero 4</b></td><td>v1.2.0</td><td>SD card</td><td>Ethernet or Wi-Fi</td><td>Yes</td></tr>
+        <tr><td><b>Orange Pi Zero 3W</b></td><td>v1.2.0</td><td>SD card</td><td>Wi-Fi</td><td>Yes</td></tr>
         <tr><td><b>Orange Pi 4 Pro</b></td><td>v0.6.5</td><td>SPI flash, then NVMe</td><td class="wrapok">Not yet</td><td class="wrapok">Not yet</td></tr>
       </tbody>
     </table>
@@ -82,7 +82,8 @@
         <li>Every install gets its own disk and filesystem IDs, so two systems in one board never mix up their
           partitions.</li>
         <li>Setup has a Boot Manager, a Device Manager and a Boot Maintenance Manager, and the boot menu names your
-          drives. On the Orange Pi 4 Pro, settings are saved in the SPI flash and survive power loss.</li>
+          drives. Settings survive power loss: the Orange Pi 4 Pro keeps them in its SPI flash, and since v1.2.0 the
+          other boards keep them on the firmware SD card.</li>
         <li>BSD-2-Clause-Patent, like TianoCore. The vendor's GPL sources were used for hardware facts only, never
           their code, and no vendor binaries are shipped.</li>
       </ul>
@@ -155,6 +156,16 @@ taskset -c 6,7 qemu-system-aarch64 -M virt,gic-version=3 -cpu host -enable-kvm -
   <p class="note">The A733 has two Cortex-A76 cores (CPUs 6 and 7) and six Cortex-A55 cores; <code>taskset</code> keeps
     the VM on the fast ones.</p>
 
+  <h3 id="settings">Settings that survive a power cut</h3>
+  <div class="prose">
+    <p>UEFI keeps its boot order and boot entries in non-volatile storage, and the two Zero boards have none: no SPI
+      flash, only the SD card the firmware itself starts from. Since v1.2.0 the firmware keeps a small settings store
+      in the unused gap before the card's first partition. Its SD driver can write those sectors and nothing else, and
+      only on a card that carries the firmware. Every write is read back, and a spare copy covers a power cut in the
+      middle of one. On the bench the store came through 30 power cuts during start-up, some while a stress test was
+      rewriting it.</p>
+  </div>
+
   <h3 id="spi">No SD card, no U-Boot</h3>
   <div class="cols">
     <div class="prose">
@@ -213,6 +224,10 @@ taskset -c 6,7 qemu-system-aarch64 -M virt,gic-version=3 -cpu host -enable-kvm -
     <li><time datetime="2026-12-11">December 11</time><b>v1.1.0: virtual machines</b>
       <p>The firmware starts at EL2 through a call found in the vendor's own secure firmware, and Linux runs KVM: a
         virtual machine boots in 11 seconds. A USB drive behind a dock that shows up late now boots too.</p></li>
+    <li><time datetime="2026-12-11">December 11</time><b>v1.2.0: settings that stay</b>
+      <p>The boards that start from an SD card had forgotten their boot order at every power-on. The firmware now
+        keeps its settings in a small area of that card, the only part it is allowed to write, and they held through
+        30 power cuts pulled with a smart plug while it was starting.</p></li>
   </ol>
 
   <h3>Walls we hit</h3>
