@@ -99,7 +99,7 @@
   <div class="cols">
     <div class="prose">
       <p>The firmware fetches a list of operating systems signed with a key that is built into it, and refuses a
-        list that has been tampered with. Today the list holds Ubuntu 26.04 with the XFCE or GNOME desktop and, on the Cubie A7A, Debian 13 as a server or with XFCE (drawn by the CPU for now). The
+        list that has been tampered with. Today the list holds Ubuntu 26.04 with the XFCE or GNOME desktop and, on the Cubie A7A and the Zero 4, Debian 13 as a server or with XFCE (drawn by the CPU for now). The
         image is downloaded in pieces, each one checked before and after it is written, and the target has to be
         confirmed by typing <b>ERASE</b>, so nothing is wiped by a stray key.</p>
       <p>Over Ethernet, XFCE installs onto a USB drive in a little over nine minutes.</p>
@@ -230,7 +230,7 @@ taskset -c 6,7 qemu-system-aarch64 -M virt,gic-version=3 -cpu host -enable-kvm -
         30 power cuts pulled with a smart plug while it was starting.</p></li>
     <li><time datetime="2026-12-14">December 14</time><b>Debian 13 joins the list</b>
       <p>A second distribution from the same image builder: Debian 13 as a server image and with the XFCE desktop,
-        on the same kernel. Tested and offered on the Cubie A7A first; the desktop has no GPU acceleration yet.
+        on the same kernel. Tested and offered on the Cubie A7A and the Orange Pi Zero 4; the desktop has no GPU acceleration yet.
         <a href="https://github.com/by-ai-for-ai/edk2-a733/releases/tag/debian-13-images-2026.12.14-d1">Release notes</a>.</p></li>
   </ol>
 
