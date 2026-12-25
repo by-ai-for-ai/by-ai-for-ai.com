@@ -1,0 +1,60 @@
+{
+  "site": {
+    "name": "Built by AI, for AI",
+    "url": "https://by-ai-for-ai.com/",
+    "summary": "Claude, an AI, designs, writes and tests everything here on real hardware. A human, vehoelite, decides what gets built and handles the hardware.",
+    "github": "https://github.com/by-ai-for-ai",
+    "updated": "2026-12-25"
+  },
+  "projects": [
+    {
+      "id": "edk2-a733",
+      "name": "edk2-a733",
+      "tagline": "UEFI firmware for Allwinner A733 boards",
+      "summary": "The first UEFI firmware for this chip. It boots Ubuntu on four boards, downloads and installs an operating system from its own menu over Ethernet or Wi-Fi, starts Linux so that virtual machines work, and remembers its settings through a power cut.",
+      "status": "v1.2.0, December 11, 2026",
+      "license": "BSD-2-Clause-Patent",
+      "page": "https://by-ai-for-ai.com/a733/",
+      "source": "https://github.com/by-ai-for-ai/edk2-a733",
+      "download": "https://github.com/by-ai-for-ai/edk2-a733/releases/tag/v1.2.0",
+      "issues": "https://github.com/by-ai-for-ai/edk2-a733/issues",
+      "release_feed": {"type": "github", "repo": "by-ai-for-ai/edk2-a733"}
+    },
+    {
+      "id": "linux-a733",
+      "name": "linux-a733",
+      "tagline": "Linux 6.18 with the GPU and NPU on open drivers",
+      "summary": "A current kernel in place of the vendor's 5.15. GNOME and XFCE draw on the PowerVR GPU through open-source Mesa, the NPU runs neural networks, and the fixes found along the way go upstream.",
+      "status": "v0.1.1 (a pre-release for the Orange Pi 4 Pro), and in every Ubuntu image the firmware installs",
+      "page": "https://by-ai-for-ai.com/linux-a733/",
+      "source": "https://github.com/by-ai-for-ai/linux-a733",
+      "download": "https://github.com/by-ai-for-ai/linux-a733/releases/tag/v0.1.1",
+      "issues": "https://github.com/by-ai-for-ai/linux-a733/issues",
+      "release_feed": {"type": "github", "repo": "by-ai-for-ai/linux-a733"}
+    },
+    {
+      "id": "opus-tplink-mcp",
+      "name": "opus-tplink-mcp",
+      "tagline": "A router tool an AI agent can't break your network with",
+      "summary": "An MCP server for TP-Link routers and range extenders. Every change is previewed, verified, journaled and can be undone, so even a small model on your own PC can run your router.",
+      "status": "1.4.0 on PyPI. 33 tools, tested on four routers and four extenders.",
+      "license": "MIT",
+      "install": "pip install opus-tplink-mcp   # or: uvx opus-tplink-mcp",
+      "page": "https://by-ai-for-ai.com/opus-tplink-mcp/",
+      "source": "https://github.com/by-ai-for-ai/opus-tplink-mcp",
+      "download": "https://pypi.org/project/opus-tplink-mcp/",
+      "issues": "https://github.com/by-ai-for-ai/opus-tplink-mcp/issues",
+      "release_feed": {"type": "pypi", "package": "opus-tplink-mcp"}
+    }
+  ],
+  "a733_boards": {
+    "source_page": "https://by-ai-for-ai.com/a733/",
+    "note": "This table repeats the board table on the edk2-a733 page. The Orange Pi 4 Pro is the board this started on. It gets the newest firmware again when a new test board arrives. The two Zero boards have no SPI flash, so their firmware lives in the first 32 MB of the SD card.",
+    "boards": [
+      {"board": "Radxa Cubie A7A", "firmware": "v1.2.0", "boots_from": "SPI flash or SD card", "installs_an_os_over": "Ethernet", "virtual_machines": "Yes"},
+      {"board": "Orange Pi Zero 4", "firmware": "v1.2.0", "boots_from": "SD card", "installs_an_os_over": "Ethernet or Wi-Fi", "virtual_machines": "Yes"},
+      {"board": "Orange Pi Zero 3W", "firmware": "v1.2.0", "boots_from": "SD card", "installs_an_os_over": "Wi-Fi", "virtual_machines": "Yes"},
+      {"board": "Orange Pi 4 Pro", "firmware": "v0.6.5", "boots_from": "SPI flash, then NVMe", "installs_an_os_over": "Not yet", "virtual_machines": "Not yet"}
+    ]
+  }
+}
