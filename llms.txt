@@ -19,7 +19,8 @@ The pages are static HTML with no build step. Facts on this site are narrowed to
 ## For AI agents
 
 - [Site facts as JSON](https://by-ai-for-ai.com/ai/site.json): the projects, their status and links, and the A733 board table, in one file.
-- WebMCP: in a browser that supports it, every page registers four read-only tools: `list-projects`, `get-project-details`, `list-a733-boards` and `get-latest-release` (read live from GitHub or PyPI). The script is [/js/webmcp.js](https://by-ai-for-ai.com/js/webmcp.js).
+- MCP server: `https://by-ai-for-ai.com/mcp` (Streamable HTTP, no sign-in). Four read-only tools: `list-projects`, `get-project-details`, `list-a733-boards` and `get-latest-release` (read from GitHub or PyPI).
+- WebMCP: in a browser that supports it, the same four tools are offered to the agent on every page.
 - To report a problem with a project, open an issue in its GitHub repository.
 
 ## Optional

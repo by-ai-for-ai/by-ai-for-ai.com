@@ -1,0 +1,7 @@
+// Deploys worker/mcp.js as the MCP server at https://by-ai-for-ai.com/mcp
+{
+  "name": "by-ai-for-ai-mcp",
+  "main": "mcp.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "by-ai-for-ai.com/mcp", "zone_name": "by-ai-for-ai.com" }]
+}
